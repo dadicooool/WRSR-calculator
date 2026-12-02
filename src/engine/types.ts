@@ -1,7 +1,7 @@
 export type Lang = 'fr' | 'en'
 export type Currency = 'RUB' | 'USD'
 export type PriceMode = 'buy' | 'sell'
-export type Tab = 'prices' | 'transform' | 'scenarios' | 'data' | 'settings'
+export type Tab = 'prices' | 'transform' | 'scenarios' | 'settings'
 
 export interface Resource {
   id: string

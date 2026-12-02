@@ -8,7 +8,6 @@ export const fr = {
   'nav.prices': 'Prix',
   'nav.transform': 'Transformation',
   'nav.scenarios': 'Scénarios',
-  'nav.data': 'Données',
   'nav.settings': 'Paramètres',
 
   'common.search': 'Rechercher',
@@ -164,6 +163,54 @@ export const fr = {
   'transform.warning.missingWater': 'La consommation d’eau de ce bâtiment est inconnue.',
   'transform.warning.steelRatio':
     'Ratio de l’aciérie inhabituel dans les données : 357 t de charbon + 200 t de fer pour 43 t d’acier. À vérifier en jeu.',
+  'transform.rankingTitle': 'Produits classés par rentabilité',
+  'transform.rankingSubtitle':
+    'Marge de la chaîne complète, des matières premières importées au produit exporté. Clique sur un produit pour afficher le schéma.',
+  'transform.rankingCount': '{count} produits',
+  'transform.rankingSearch': 'Rechercher un produit…',
+  'transform.rankingProduct': 'Produit',
+  'transform.rankingMarginBuilding': 'Marge/bât.',
+  'transform.rankingMarginBuildingFull':
+    'Marge de la chaîne complète (imports → exports) divisée par le nombre total de bâtiments, par jour',
+  'transform.rankingMarginPct': 'Marge %',
+  'transform.rankingMarginPctFull':
+    'Marge de la chaîne rapportée aux revenus des exportations',
+  'transform.rankingMarginTon': 'Marge/t',
+  'transform.rankingMarginTonFull':
+    'Marge attribuée au produit divisée par sa production journalière',
+  'transform.rankingIncomplete': 'Incomplet',
+  'transform.rankingEmpty': 'Aucun produit trouvé.',
+  'transform.rankingNoSelection':
+    'Clique sur un produit pour afficher sa chaîne de production.',
+  'transform.rankingNote':
+    'Coûts répartis au prorata des revenus pour les bâtiments à plusieurs sorties. Les matières premières sont exclues de la liste et servent de points d’importation.',
+
+  'chain.title': 'Chaîne de production',
+  'chain.producer': 'Producteur',
+  'chain.final': 'Final',
+  'chain.count': '×{count} bât.',
+  'chain.buildingsShort': '{count} bât.',
+  'chain.import': 'Import',
+  'chain.export': 'Export',
+  'chain.byproduct': 'Coproduit',
+  'chain.intermediate': 'Étape',
+  'chain.importCost': 'Coût des imports',
+  'chain.exportRevenue': 'Revenus des exports',
+  'chain.margin': 'Marge chaîne',
+  'chain.productMargin': 'Marge attribuée',
+  'chain.marginPct': 'Marge %',
+  'chain.totalBuildings': 'Bâtiments au total',
+  'chain.missing': 'Données incomplètes',
+  'chain.missingHint':
+    'Certains débits ou prix sont inconnus : les valeurs dépendantes sont affichées « — ».',
+  'chain.warning.missingRate': 'Débit inconnu pour {resource}.',
+  'chain.warning.missingPrice': 'Prix inconnu pour {resource}.',
+  'chain.warning.cycle':
+    'Cycle détecté autour de {resource} : la ressource est traitée comme importée.',
+  'chain.warning.noProducer':
+    'Aucun producteur exploitable pour {resource} : la ressource est importée.',
+  'chain.zoom': 'Fais défiler horizontalement pour voir toute la chaîne.',
+  'chain.empty': 'Aucune chaîne à afficher.',
 
   'scenarios.title': 'Scénarios',
   'scenarios.subtitle':
@@ -258,15 +305,16 @@ export const fr = {
   'data.missing': 'manquant',
   'data.buildingDataNote':
     'Les champs vides peuvent être complétés ici. Les valeurs restent des estimations à vérifier en jeu.',
+  'data.meta': 'Métadonnées et réinitialisation',
 
   'settings.title': 'Paramètres',
-  'settings.subtitle': 'Préférences d’affichage et multiplicateur économique.',
+  'settings.subtitle':
+    'Préférences d’affichage, multiplicateur économique et données du jeu.',
   'settings.language': 'Langue',
   'settings.currency': 'Devise par défaut',
   'settings.buyMultiplier': 'Multiplicateur d’achat',
   'settings.buyMultiplierHint':
     '1,10 signifie que le prix d’achat vaut 110 % du prix de vente.',
-  'settings.data': 'Données',
   'settings.reset': 'Réinitialiser les paramètres',
   'settings.saved': 'Paramètres sauvegardés dans ce navigateur.',
   'settings.localOnly':
@@ -297,7 +345,6 @@ export const en: Record<TranslationKey, string> = {
   'nav.prices': 'Prices',
   'nav.transform': 'Processing',
   'nav.scenarios': 'Scenarios',
-  'nav.data': 'Data',
   'nav.settings': 'Settings',
 
   'common.search': 'Search',
@@ -453,6 +500,54 @@ export const en: Record<TranslationKey, string> = {
   'transform.warning.missingWater': 'The water consumption of this building is unknown.',
   'transform.warning.steelRatio':
     'Unusual steel mill ratio in the data: 357 t coal + 200 t iron for 43 t steel. Check in game.',
+  'transform.rankingTitle': 'Products ranked by profitability',
+  'transform.rankingSubtitle':
+    'Full-chain margin, from imported raw materials to the exported product. Click a product to display its diagram.',
+  'transform.rankingCount': '{count} products',
+  'transform.rankingSearch': 'Search a product…',
+  'transform.rankingProduct': 'Product',
+  'transform.rankingMarginBuilding': 'Margin/bldg.',
+  'transform.rankingMarginBuildingFull':
+    'Full-chain margin (imports → exports) divided by the total number of buildings, per day',
+  'transform.rankingMarginPct': 'Margin %',
+  'transform.rankingMarginPctFull':
+    'Chain margin relative to export revenue',
+  'transform.rankingMarginTon': 'Margin/t',
+  'transform.rankingMarginTonFull':
+    'Margin attributed to the product divided by its daily output',
+  'transform.rankingIncomplete': 'Incomplete',
+  'transform.rankingEmpty': 'No product found.',
+  'transform.rankingNoSelection':
+    'Click a product to display its production chain.',
+  'transform.rankingNote':
+    'Costs are allocated by revenue share for buildings with several outputs. Raw materials are excluded from the list and used as import points.',
+
+  'chain.title': 'Production chain',
+  'chain.producer': 'Producer',
+  'chain.final': 'Final',
+  'chain.count': '×{count} bldg.',
+  'chain.buildingsShort': '{count} bldg.',
+  'chain.import': 'Import',
+  'chain.export': 'Export',
+  'chain.byproduct': 'By-product',
+  'chain.intermediate': 'Step',
+  'chain.importCost': 'Import cost',
+  'chain.exportRevenue': 'Export revenue',
+  'chain.margin': 'Chain margin',
+  'chain.productMargin': 'Attributed margin',
+  'chain.marginPct': 'Margin %',
+  'chain.totalBuildings': 'Total buildings',
+  'chain.missing': 'Incomplete data',
+  'chain.missingHint':
+    'Some rates or prices are unknown: dependent values are shown as “—”',
+  'chain.warning.missingRate': 'Unknown rate for {resource}.',
+  'chain.warning.missingPrice': 'Unknown price for {resource}.',
+  'chain.warning.cycle':
+    'Cycle detected around {resource}: the resource is treated as imported.',
+  'chain.warning.noProducer':
+    'No usable producer for {resource}: the resource is imported.',
+  'chain.zoom': 'Scroll horizontally to see the whole chain.',
+  'chain.empty': 'No chain to display.',
 
   'scenarios.title': 'Scenarios',
   'scenarios.subtitle':
@@ -547,15 +642,16 @@ export const en: Record<TranslationKey, string> = {
   'data.missing': 'missing',
   'data.buildingDataNote':
     'Empty fields can be filled here. Values remain estimates to verify in game.',
+  'data.meta': 'Metadata and reset',
 
   'settings.title': 'Settings',
-  'settings.subtitle': 'Display preferences and economic multiplier.',
+  'settings.subtitle':
+    'Display preferences, economic multiplier and game data.',
   'settings.language': 'Language',
   'settings.currency': 'Default currency',
   'settings.buyMultiplier': 'Buy multiplier',
   'settings.buyMultiplierHint':
     '1.10 means the buying price is 110% of the selling price.',
-  'settings.data': 'Data',
   'settings.reset': 'Reset settings',
   'settings.saved': 'Settings saved in this browser.',
   'settings.localOnly':

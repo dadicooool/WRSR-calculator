@@ -15,7 +15,6 @@ import { translate, type TranslationKey } from './i18n'
 import { PriceTable } from './components/PriceTable'
 import { TransformCalculator } from './components/TransformCalculator'
 import { ScenarioPanel } from './components/ScenarioPanel'
-import { DataPanel } from './components/DataPanel'
 import { SettingsPanel } from './components/SettingsPanel'
 import resourcesJson from './data/resources.json'
 import buildingsJson from './data/buildings.json'
@@ -90,7 +89,6 @@ const TABS: { id: Tab; label: TranslationKey }[] = [
   { id: 'prices', label: 'nav.prices' },
   { id: 'transform', label: 'nav.transform' },
   { id: 'scenarios', label: 'nav.scenarios' },
-  { id: 'data', label: 'nav.data' },
   { id: 'settings', label: 'nav.settings' },
 ]
 
@@ -263,21 +261,6 @@ export default function App() {
           />
         )}
 
-        {tab === 'data' && (
-          <DataPanel
-            resources={resources}
-            buildings={buildings}
-            resourceById={resourceById}
-            buildingById={buildingById}
-            meta={META}
-            lang={safeLang}
-            buyMultiplier={safeMultiplier}
-            overrides={safeOverrides}
-            setOverrides={setOverrides}
-            t={t}
-          />
-        )}
-
         {tab === 'settings' && (
           <SettingsPanel
             lang={safeLang}
@@ -286,7 +269,13 @@ export default function App() {
             setCurrency={setCurrency}
             buyMultiplier={safeMultiplier}
             setBuyMultiplier={setBuyMultiplier}
+            resources={resources}
+            buildings={buildings}
+            resourceById={resourceById}
+            buildingById={buildingById}
             meta={META}
+            overrides={safeOverrides}
+            setOverrides={setOverrides}
             t={t}
           />
         )}

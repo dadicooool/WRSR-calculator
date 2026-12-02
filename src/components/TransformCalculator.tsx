@@ -16,6 +16,7 @@ import {
 import { computeTransform, type TransformResult, type TransformWarning } from '../engine/trade'
 import type { TransformScenarioLine } from '../engine/scenario'
 import type { TranslationKey } from '../i18n'
+import { ProductRanking } from './ProductRanking'
 import { ResourceBadge } from './ResourceBadge'
 
 const BUILDING_CATEGORY_ORDER = [
@@ -407,6 +408,16 @@ export function TransformCalculator({
           </div>
         </>
       )}
+
+      <ProductRanking
+        buildings={buildings}
+        resourceById={resourceById}
+        lang={lang}
+        currency={currency}
+        buyMultiplier={buyMultiplier}
+        priceMode={priceMode}
+        t={t}
+      />
     </section>
   )
 }

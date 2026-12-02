@@ -139,37 +139,43 @@ export function DataPanel({
   }
 
   return (
-    <section className="page">
-      <header className="page-header">
-        <div>
-          <h2>{t('data.title')}</h2>
-          <p className="muted">{t('data.subtitle')}</p>
+    <>
+      <div className="panel">
+        <div className="panel-header">
+          <div>
+            <h3>{t('data.title')}</h3>
+            <p className="muted small">{t('data.subtitle')}</p>
+          </div>
+          {overridesActive && (
+            <span className="pill pill--warning">{t('data.overridesActive')}</span>
+          )}
         </div>
-        {overridesActive && <span className="pill pill--warning">{t('data.overridesActive')}</span>}
-      </header>
 
-      {message && <p className="notice notice--success">{message}</p>}
+        {message && (
+          <p className="notice notice--success data-panel-message">{message}</p>
+        )}
 
-      <div className="stat-grid stat-grid--small">
-        <div className="stat-card">
-          <span className="stat-label">{t('data.resourceCount')}</span>
-          <strong>{meta.resourceCount}</strong>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">{t('data.buildingCount')}</span>
-          <strong>{meta.buildingCount}</strong>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">{t('data.missingPrices')}</span>
-          <strong>{meta.validation.missingPrices.length}</strong>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">{t('data.nullFields')}</span>
-          <strong>{meta.validation.nullFields.length}</strong>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">{t('data.negativePrices')}</span>
-          <strong>{meta.validation.negativePrices.length}</strong>
+        <div className="stat-grid stat-grid--small">
+          <div className="stat-card">
+            <span className="stat-label">{t('data.resourceCount')}</span>
+            <strong>{meta.resourceCount}</strong>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">{t('data.buildingCount')}</span>
+            <strong>{meta.buildingCount}</strong>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">{t('data.missingPrices')}</span>
+            <strong>{meta.validation.missingPrices.length}</strong>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">{t('data.nullFields')}</span>
+            <strong>{meta.validation.nullFields.length}</strong>
+          </div>
+          <div className="stat-card">
+            <span className="stat-label">{t('data.negativePrices')}</span>
+            <strong>{meta.validation.negativePrices.length}</strong>
+          </div>
         </div>
       </div>
 
@@ -467,7 +473,7 @@ export function DataPanel({
       </div>
 
       <div className="panel">
-        <h3>{t('settings.data')}</h3>
+        <h3>{t('data.meta')}</h3>
         <div className="data-meta">
           <div>
             <span className="muted small">{t('data.game')}</span>
@@ -490,6 +496,6 @@ export function DataPanel({
           {t('data.resetAll')}
         </button>
       </div>
-    </section>
+    </>
   )
 }

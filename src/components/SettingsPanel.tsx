@@ -1,6 +1,14 @@
-import type { Currency, Lang, Meta } from '../engine/types'
-import { formatDate, formatNumber } from '../engine/prices'
+import type { Dispatch, SetStateAction } from 'react'
+import type {
+  Building,
+  Currency,
+  Lang,
+  Meta,
+  Overrides,
+  Resource,
+} from '../engine/types'
 import type { TranslationKey } from '../i18n'
+import { DataPanel } from './DataPanel'
 import { NumberInput } from './NumberInput'
 
 interface Props {
@@ -10,7 +18,13 @@ interface Props {
   setCurrency: (currency: Currency) => void
   buyMultiplier: number
   setBuyMultiplier: (value: number) => void
+  resources: Resource[]
+  buildings: Building[]
+  resourceById: Map<string, Resource>
+  buildingById: Map<string, Building>
   meta: Meta
+  overrides: Overrides
+  setOverrides: Dispatch<SetStateAction<Overrides>>
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 }
 
@@ -21,7 +35,13 @@ export function SettingsPanel({
   setCurrency,
   buyMultiplier,
   setBuyMultiplier,
+  resources,
+  buildings,
+  resourceById,
+  buildingById,
   meta,
+  overrides,
+  setOverrides,
   t,
 }: Props) {
   return (
@@ -80,35 +100,18 @@ export function SettingsPanel({
         </div>
       </div>
 
-      <div className="panel">
-        <h3>{t('settings.data')}</h3>
-        <div className="data-meta">
-          <div>
-            <span className="muted small">{t('data.game')}</span>
-            <strong>{meta.game}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('data.dataVersion')}</span>
-            <strong>{meta.dataVersion}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('data.generatedAt')}</span>
-            <strong>{formatDate(meta.generatedAt, lang)}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('data.resourceCount')}</span>
-            <strong>{formatNumber(meta.resourceCount, lang, 0)}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('data.buildingCount')}</span>
-            <strong>{formatNumber(meta.buildingCount, lang, 0)}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('settings.buyMultiplier')}</span>
-            <strong>{formatNumber(buyMultiplier, lang, 2)}</strong>
-          </div>
-        </div>
-      </div>
+      <DataPanel
+        resources={resources}
+        buildings={buildings}
+        resourceById={resourceById}
+        buildingById={buildingById}
+        meta={meta}
+        lang={lang}
+        buyMultiplier={buyMultiplier}
+        overrides={overrides}
+        setOverrides={setOverrides}
+        t={t}
+      />
 
       <div className="panel">
         <h3>{t('settings.about')}</h3>

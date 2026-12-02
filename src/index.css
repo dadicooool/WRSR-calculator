@@ -837,6 +837,10 @@ input[type='search'] {
   margin-bottom: 16px;
 }
 
+.data-panel-message {
+  margin-bottom: 12px;
+}
+
 .data-meta > div {
   display: flex;
   flex-direction: column;
@@ -883,6 +887,348 @@ input[type='search'] {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.product-ranking {
+  gap: 14px;
+}
+
+.ranking-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ranking-toolbar .field {
+  width: min(360px, 100%);
+}
+
+.ranking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ranking-list,
+.ranking-chain {
+  min-width: 0;
+}
+
+.ranking-table-wrap {
+  max-height: 590px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.ranking-table {
+  font-size: 12.5px;
+}
+
+.ranking-table th,
+.ranking-table td {
+  padding: 8px 9px;
+}
+
+.ranking-table tbody tr {
+  cursor: pointer;
+}
+
+.ranking-product {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ranking-product strong {
+  font-size: 12.5px;
+}
+
+.ranking-product .small {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.ranking-product .tag {
+  align-self: flex-start;
+  margin: 3px 0 0;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+.ranking-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.ranking-note {
+  margin: 0;
+}
+
+.chain-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.chain-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chain-header h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.chain-header-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chain-header-actions .field {
+  min-width: 190px;
+}
+
+.chain-header-actions select {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.chain-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  padding: 12px 14px 0;
+}
+
+.chain-summary .stat-card {
+  padding: 9px 10px;
+  gap: 3px;
+}
+
+.chain-summary .stat-card strong {
+  font-size: 14px;
+}
+
+.chain-summary .stat-label {
+  font-size: 10px;
+}
+
+.chain-warning {
+  margin: 12px 14px 0;
+}
+
+.chain-warning p {
+  margin: 4px 0 0;
+}
+
+.chain-canvas-wrap {
+  overflow-x: auto;
+  padding: 6px 0 10px;
+}
+
+.chain-canvas {
+  position: relative;
+  margin: 0 auto;
+}
+
+.chain-edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.chain-edge {
+  fill: none;
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
+
+.chain-edge--flow {
+  stroke: #4d5a70;
+}
+
+.chain-edge--import {
+  stroke: var(--blue);
+}
+
+.chain-edge--export {
+  stroke: var(--green);
+}
+
+.chain-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.chain-node--import {
+  border-color: rgba(106, 169, 224, 0.42);
+  background: linear-gradient(180deg, rgba(106, 169, 224, 0.13), rgba(106, 169, 224, 0.04));
+}
+
+.chain-node--export {
+  border-color: rgba(95, 191, 143, 0.45);
+  background: linear-gradient(180deg, rgba(95, 191, 143, 0.13), rgba(95, 191, 143, 0.04));
+}
+
+.chain-node--byproduct {
+  border-style: dashed;
+  border-color: rgba(224, 179, 76, 0.5);
+  background: linear-gradient(180deg, rgba(224, 179, 76, 0.1), rgba(224, 179, 76, 0.03));
+}
+
+.chain-node--building {
+  border-color: rgba(217, 72, 72, 0.5);
+  background: linear-gradient(180deg, rgba(217, 72, 72, 0.14), rgba(217, 72, 72, 0.04));
+}
+
+.chain-node-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.chain-node-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.chain-node-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chain-node-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chain-node-value {
+  color: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chain-role {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.chain-role--import {
+  color: var(--blue);
+  border-color: rgba(106, 169, 224, 0.45);
+}
+
+.chain-role--export {
+  color: var(--green);
+  border-color: rgba(95, 191, 143, 0.45);
+}
+
+.chain-role--byproduct {
+  color: var(--accent-2);
+  border-color: rgba(224, 179, 76, 0.5);
+}
+
+.chain-node--final {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(217, 72, 72, 0.35), 0 8px 22px rgba(217, 72, 72, 0.16);
+}
+
+.chain-role--final {
+  color: var(--accent);
+  border-color: rgba(217, 72, 72, 0.55);
+}
+
+.chain-node-head .chain-node-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.chain-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 0 14px 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.chain-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.chain-dot--import {
+  background: var(--blue);
+}
+
+.chain-dot--intermediate {
+  background: var(--muted);
+}
+
+.chain-dot--export {
+  background: var(--green);
+}
+
+.chain-dot--byproduct {
+  background: var(--accent-2);
+}
+
+@media (max-width: 1020px) {
+  .ranking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ranking-table-wrap {
+    max-height: 430px;
+  }
 }
 
 @media (max-width: 780px) {

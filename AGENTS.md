@@ -13,8 +13,21 @@
 
 ## État actuel (2026-12-02)
 
-- MVP fonctionnel et déployé : prix, transformation, scénarios, données, paramètres.
+- MVP fonctionnel et déployé : prix, transformation, scénarios, paramètres.
+- 4 onglets seulement : Prix, Transformation, Scénarios, Paramètres. L'éditeur de
+  données (validation, prix, bâtiments, réinitialisation) est une section de
+  l'onglet Paramètres, pas un onglet séparé.
 - Interface bilingue FR/EN, devise ₽/$ séparée, sauvegarde `localStorage`.
+- Onglet Transformation : calculateur existant + **classement des produits par
+  rentabilité** et **schéma de chaîne de production** (`engine/chain.ts`,
+  `components/ProductRanking.tsx`, `components/ChainDiagram.tsx`).
+  - Tri par défaut : marge de la chaîne complète ÷ nombre total de bâtiments.
+  - Les 8 matières premières d'extraction sont exclues de la liste et servent de
+    points d'importation. Coûts répartis au prorata des revenus pour les bâtiments
+    multi-sorties ; producteur retenu = meilleure marge, intermédiaires au coût
+    unitaire le plus bas, producteur final changeable dans le schéma.
+  - Produits sans prix (`concrete`, `asphalt`, `uf6`, `nuclear_fuel`) et chaîne
+    incomplète (`meat`) marqués « Incomplet », marge « — ».
 - 51 icônes de ressources découpées et renommées dans `public/icons/` :
   un PNG transparent de 256×256 par ressource commercialisable, nommé avec l'`id`
   de `src/data/resources.json` (ex. `steel.png`, `uranium_oxide.png`).
@@ -53,11 +66,14 @@ src/
     types.ts              Resource, Building, Meta, Overrides…
     prices.ts             prix vente/achat, formats FR/EN
     trade.ts              calcul de transformation
+    chain.ts              classement produits + chaîne complète (imports → exports)
     scenario.ts           lignes import/export/transformation, totaux
     share.ts              encodage/décodage des scénarios dans l'URL
   components/
     PriceTable.tsx
     TransformCalculator.tsx
+    ProductRanking.tsx     liste triable + sélection du produit
+    ChainDiagram.tsx       schéma en couches (cartes + flèches SVG)
     ScenarioPanel.tsx
     DataPanel.tsx
     SettingsPanel.tsx
@@ -88,6 +104,7 @@ export PATH=/home/dadicool/.local/share/node/bin:$PATH
 npm install
 npm run data      # régénère src/data/*.json
 npm run dev       # serveur local
+npm test          # Vitest (engine/chain.ts + smoke test composants)
 npm run build     # tsc --noEmit + vite build
 npm run preview
 npm run icons     # Python 3 + Pillow + numpy ; voir avertissement ci-dessus
@@ -116,7 +133,7 @@ curl -I https://dadicooool.github.io/WRSR-calculator/
 ## Reste à faire / prochaines étapes
 
 1. Ajouter des tests unitaires sur `engine/trade.ts`, `scenario.ts` et `share.ts`
-   (le dossier `tests/` est vide, Vitest est déjà installé).
+   (`tests/` contient déjà `chain.test.ts` et `components.test.tsx`).
 2. Vérifier/corriger les données manquantes et le ratio de l'aciérie.
 3. Envisager une valorisation des intrants au coût de production (v2) en plus des
    modes achat/vente actuels.
