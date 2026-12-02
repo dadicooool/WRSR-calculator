@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "data": "node scripts/build-data.mjs",
+    "icons": "python3 scripts/slice-icons.py",
     "test": "vitest run"
   },
   "dependencies": {

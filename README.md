@@ -38,6 +38,16 @@ npm run data
 Sources communautaires (Bloxodes, wiki officiel Hooded Horse). Les valeurs restent des
 estimations à vérifier en jeu ; l'outil n'est pas affilié aux développeurs.
 
+## Icônes
+
+Les planches `data/source/icones1.jpg` et `icones2.jpg` sont découpées en 52 PNG
+transparents, numérotés dans `public/icons/`. Voir `data/icons/README.md` et la planche de
+contrôle `data/icons/_preview.png` pour les identifier avant renommage.
+
+```bash
+npm run icons   # nécessite Python 3, Pillow et numpy
+```
+
 ## Développement
 
 ```bash
