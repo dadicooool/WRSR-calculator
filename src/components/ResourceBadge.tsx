@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Lang, Resource } from '../engine/types'
 import { resourceName } from '../engine/prices'
 
@@ -26,6 +27,10 @@ function initials(name: string): string {
   return name.slice(0, 2).toUpperCase()
 }
 
+function iconUrl(resourceId: string): string {
+  return `${import.meta.env.BASE_URL}icons/${resourceId}.png`
+}
+
 interface Props {
   resource?: Resource
   lang: Lang
@@ -33,18 +38,40 @@ interface Props {
 }
 
 export function ResourceBadge({ resource, lang, size = 'md' }: Props) {
+  const [failedId, setFailedId] = useState<string | null>(null)
+
   if (!resource) {
     return <span className={`resource-badge resource-badge--${size} resource-badge--unknown`}>?</span>
   }
-  const color = CATEGORY_COLORS[resource.category] ?? CATEGORY_COLORS.other
+
+  const name = resourceName(resource, lang)
+  if (failedId === resource.id) {
+    const color = CATEGORY_COLORS[resource.category] ?? CATEGORY_COLORS.other
+    return (
+      <span
+        className={`resource-badge resource-badge--${size}`}
+        style={{ background: color }}
+        title={name}
+        aria-hidden="true"
+      >
+        {initials(name)}
+      </span>
+    )
+  }
+
   return (
     <span
-      className={`resource-badge resource-badge--${size}`}
-      style={{ background: color }}
-      title={resourceName(resource, lang)}
+      className={`resource-badge resource-badge--${size} resource-badge--icon`}
+      title={name}
       aria-hidden="true"
     >
-      {initials(resourceName(resource, lang))}
+      <img
+        src={iconUrl(resource.id)}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailedId(resource.id)}
+      />
     </span>
   )
 }

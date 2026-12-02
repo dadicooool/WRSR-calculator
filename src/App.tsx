@@ -165,7 +165,7 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div className="brand">
-          <span className="brand-mark">W</span>
+          <img className="brand-mark" src={`${import.meta.env.BASE_URL}site-logo.webp`} alt="" />
           <div>
             <h1>{t('app.title')}</h1>
             <p>{t('app.subtitle')}</p>

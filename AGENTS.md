@@ -19,9 +19,11 @@
   un PNG transparent de 256×256 par ressource commercialisable, nommé avec l'`id`
   de `src/data/resources.json` (ex. `steel.png`, `uranium_oxide.png`).
 - Les 4 ressources non commercialisables n'ont pas d'icône : `concrete`, `asphalt`,
-  `uf6`, `nuclear_fuel`.
-- Les icônes ne sont **pas encore branchées dans l'interface** ; `ResourceBadge`
-  affiche toujours des initiales colorées.
+  `uf6`, `nuclear_fuel`. `ResourceBadge` retombe alors sur des initiales colorées.
+- Les icônes sont branchées dans `ResourceBadge` via
+  `${import.meta.env.BASE_URL}icons/<id>.png`, donc compatibles avec la base Vite.
+- Logo du site : `public/site-logo.webp`, affiché dans l'en-tête et utilisé comme
+  favicon (`%BASE_URL%site-logo.webp` dans `index.html`).
 - L'icône supplémentaire `icon-19` des planches d'origine a été supprimée par
   l'utilisateur : doublon.
 - Ne pas relancer `npm run icons` sans précaution : le script régénère les 52 fichiers
@@ -113,13 +115,13 @@ curl -I https://dadicooool.github.io/WRSR-calculator/
 
 ## Reste à faire / prochaines étapes
 
-1. Brancher les icônes dans `ResourceBadge` et les tableaux, avec fallback pour les
-   4 ressources sans icône. Utiliser `import.meta.env.BASE_URL` ou un import Vite.
-2. Ajouter des tests unitaires sur `engine/trade.ts`, `scenario.ts` et `share.ts`
+1. Ajouter des tests unitaires sur `engine/trade.ts`, `scenario.ts` et `share.ts`
    (le dossier `tests/` est vide, Vitest est déjà installé).
-3. Vérifier/corriger les données manquantes et le ratio de l'aciérie.
-4. Envisager une valorisation des intrants au coût de production (v2) en plus des
+2. Vérifier/corriger les données manquantes et le ratio de l'aciérie.
+3. Envisager une valorisation des intrants au coût de production (v2) en plus des
    modes achat/vente actuels.
+4. Créer éventuellement des visuels pour les 4 ressources sans icône (`concrete`,
+   `asphalt`, `uf6`, `nuclear_fuel`) afin de supprimer le fallback initiales.
 
 ## Conventions
 
