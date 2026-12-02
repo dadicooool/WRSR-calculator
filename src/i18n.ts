@@ -6,7 +6,7 @@ export const fr = {
   'app.tagline': 'Commerce, transformation et chaînes de production',
 
   'nav.prices': 'Prix',
-  'nav.transform': 'Transformation',
+  'nav.transform': 'Exportation',
   'nav.scenarios': 'Scénarios',
   'nav.settings': 'Paramètres',
 
@@ -343,7 +343,7 @@ export const en: Record<TranslationKey, string> = {
   'app.tagline': 'Trade, processing and production chains',
 
   'nav.prices': 'Prices',
-  'nav.transform': 'Processing',
+  'nav.transform': 'Export',
   'nav.scenarios': 'Scenarios',
   'nav.settings': 'Settings',
 

@@ -14,11 +14,11 @@
 ## État actuel (2026-12-02)
 
 - MVP fonctionnel et déployé : prix, transformation, scénarios, paramètres.
-- 4 onglets seulement : Prix, Transformation, Scénarios, Paramètres. L'éditeur de
+- 4 onglets seulement : Prix, Exportation, Scénarios, Paramètres. L'éditeur de
   données (validation, prix, bâtiments, réinitialisation) est une section de
   l'onglet Paramètres, pas un onglet séparé.
 - Interface bilingue FR/EN, devise ₽/$ séparée, sauvegarde `localStorage`.
-- Onglet Transformation : calculateur existant + **classement des produits par
+- Onglet Exportation (id `transform`) : calculateur existant + **classement des produits par
   rentabilité** et **schéma de chaîne de production** (`engine/chain.ts`,
   `components/ProductRanking.tsx`, `components/ChainDiagram.tsx`).
   - Tri par défaut : marge de la chaîne complète ÷ nombre total de bâtiments.

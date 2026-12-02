@@ -10,7 +10,7 @@ Site statique React + Vite + TypeScript, hébergé sur GitHub Pages :
 
 - **Prix** : table triable et filtrable des ressources, prix de vente et prix d'achat (110 % du
   prix de vente par défaut), fiches producteurs/consommateurs.
-- **Transformation** : calcul de marge matière pour un bâtiment (quantité produite ou nombre de
+- **Exportation** : calcul de marge matière pour un bâtiment (quantité produite ou nombre de
   bâtiments), intrants valorisés au prix d'achat ou au prix de vente. Classement des produits par
   rentabilité et schéma de la chaîne complète, des matières premières importées au produit exporté.
 - **Scénarios** : combinaison de lignes de transformation, d'import et d'export ; totaux séparés
