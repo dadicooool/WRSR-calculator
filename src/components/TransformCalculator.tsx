@@ -160,6 +160,16 @@ export function TransformCalculator({
         <span className={`pill pill--currency pill--${currency.toLowerCase()}`}>{currency}</span>
       </header>
 
+      <ProductRanking
+        buildings={buildings}
+        resourceById={resourceById}
+        lang={lang}
+        currency={currency}
+        buyMultiplier={buyMultiplier}
+        priceMode={priceMode}
+        t={t}
+      />
+
       <div className="panel form-panel">
         <div className="form-grid">
           <label className="field field--wide">
@@ -408,16 +418,6 @@ export function TransformCalculator({
           </div>
         </>
       )}
-
-      <ProductRanking
-        buildings={buildings}
-        resourceById={resourceById}
-        lang={lang}
-        currency={currency}
-        buyMultiplier={buyMultiplier}
-        priceMode={priceMode}
-        t={t}
-      />
     </section>
   )
 }

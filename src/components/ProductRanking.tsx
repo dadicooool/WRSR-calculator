@@ -19,6 +19,7 @@ import {
   type ChainContext,
   type ProductRankingRow,
 } from '../engine/chain'
+import { START_BUILDINGS } from '../engine/startBuildings'
 import type { TranslationKey } from '../i18n'
 import { ChainDiagram } from './ChainDiagram'
 import { ResourceBadge } from './ResourceBadge'
@@ -58,6 +59,7 @@ export function ProductRanking({
   const [search, setSearch] = useState('')
   const [sortKey, setSortKey] = useState<SortKey>('margin')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
+  const [startOnly, setStartOnly] = useState(false)
   const [selection, setSelection] = useState<{
     productId: string
     producerId: string
@@ -68,11 +70,17 @@ export function ProductRanking({
     [buildings, resourceById, currency, priceMode, buyMultiplier],
   )
 
-  const rows = useMemo(() => rankProducts(context), [context])
+  const allowedBuildings = startOnly ? START_BUILDINGS : undefined
+  const allRows = useMemo(() => rankProducts(context), [context])
+  const rows = useMemo(
+    () => (allowedBuildings ? rankProducts(context, { allowedBuildings }) : allRows),
+    [context, allowedBuildings, allRows],
+  )
 
   const producersByProduct = useMemo(() => {
     const map = new Map<string, Building[]>()
     for (const building of buildings) {
+      if (allowedBuildings && !allowedBuildings.has(building.id)) continue
       for (const productId of Object.keys(building.outputs)) {
         const list = map.get(productId) ?? []
         list.push(building)
@@ -83,7 +91,7 @@ export function ProductRanking({
       list.sort((a, b) => buildingName(a, lang).localeCompare(buildingName(b, lang)))
     }
     return map
-  }, [buildings, lang])
+  }, [buildings, lang, allowedBuildings])
 
   const filteredRows = useMemo(() => {
     const needle = search.trim().toLowerCase()
@@ -133,8 +141,10 @@ export function ProductRanking({
 
   const chain = useMemo(() => {
     if (!selection || !activeProducerId) return null
-    return computeChain(context, selection.productId, activeProducerId)
-  }, [context, selection, activeProducerId])
+    return computeChain(context, selection.productId, activeProducerId, {
+      allowedBuildings,
+    })
+  }, [context, selection, activeProducerId, allowedBuildings])
 
   const activeProducer =
     producerOptions.find((building) => building.id === activeProducerId) ?? null
@@ -162,7 +172,14 @@ export function ProductRanking({
           <h3>{t('transform.rankingTitle')}</h3>
           <p className="muted small">{t('transform.rankingSubtitle')}</p>
         </div>
-        <span className="pill">{t('transform.rankingCount', { count: rows.length })}</span>
+        <span className="pill">
+          {startOnly
+            ? t('transform.rankingCountFiltered', {
+                shown: rows.length,
+                total: allRows.length,
+              })
+            : t('transform.rankingCount', { count: rows.length })}
+        </span>
       </div>
 
       <div className="ranking-toolbar">
@@ -175,7 +192,31 @@ export function ProductRanking({
             placeholder={t('transform.rankingSearch')}
           />
         </label>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={startOnly}
+          aria-label={t('transform.rankingBuildingsFilter')}
+          title={t('transform.rankingStartHint')}
+          className={`switch${startOnly ? ' is-on' : ''}`}
+          onClick={() => setStartOnly((value) => !value)}
+        >
+          <span className="switch-track" aria-hidden="true">
+            <span className="switch-thumb" />
+          </span>
+          <span className="switch-label">
+            {startOnly
+              ? t('transform.rankingStartBuildings')
+              : t('transform.rankingAllBuildings')}
+          </span>
+        </button>
       </div>
+
+      {startOnly && (
+        <p className="muted small ranking-filter-hint">
+          {t('transform.rankingStartHint')}
+        </p>
+      )}
 
       <div className="ranking-layout">
         <div className="ranking-list">

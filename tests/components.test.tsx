@@ -32,6 +32,9 @@ it('renders ranking', () => {
     />,
   )
   expect(html).toContain('transform.rankingTitle')
+  expect(html).toContain('role="switch"')
+  expect(html).toContain('aria-checked="false"')
+  expect(html).toContain('transform.rankingAllBuildings')
   expect((html.match(/<tr/g) ?? []).length).toBeGreaterThan(20)
   expect(html).not.toContain('NaN')
   expect(html).not.toContain('undefined')

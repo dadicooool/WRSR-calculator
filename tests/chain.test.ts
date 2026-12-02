@@ -6,6 +6,7 @@ import {
   rawResourceIds,
   type ChainContext,
 } from '../src/engine/chain'
+import { START_BUILDINGS } from '../src/engine/startBuildings'
 import buildingsJson from '../src/data/buildings.json'
 import resourcesJson from '../src/data/resources.json'
 
@@ -187,5 +188,71 @@ describe('rankProducts', () => {
     rankProducts(makeContext())
     computeChain(makeContext(), 'electronics', 'electronics_assembly')
     expect(JSON.stringify({ buildings: BUILDINGS, resources: RESOURCES })).toBe(before)
+  })
+})
+
+describe('rankProducts avec bâtiments de départ', () => {
+  const options = { allowedBuildings: START_BUILDINGS }
+
+  it('exclut les produits dont la chaîne dépend d’un bâtiment verrouillé', () => {
+    const rows = rankProducts(makeContext(), options)
+    for (const productId of ['steel', 'fuel', 'bitumen', 'electronics', 'plastics']) {
+      expect(rows.some((row) => row.productId === productId)).toBe(false)
+    }
+    expect(rows.some((row) => row.productId === 'food')).toBe(true)
+  })
+
+  it('ne garde que les producteurs et bâtiments autorisés', () => {
+    const context = makeContext()
+    const rows = rankProducts(context, options)
+    expect(rows.length).toBeGreaterThan(0)
+    expect(rows.every((row) => START_BUILDINGS.has(row.producer.id))).toBe(true)
+
+    for (const row of rows) {
+      const chain = computeChain(context, row.productId, row.producer.id, options)
+      expect(chain).not.toBeNull()
+      if (!chain) continue
+      for (const node of chain.nodes) {
+        if (node.kind === 'building') {
+          expect(START_BUILDINGS.has(node.buildingId)).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('importe la chimie des explosifs sans avertissement', () => {
+    const chain = computeChain(
+      makeContext(),
+      'explosives',
+      'explosives_factory',
+      options,
+    )
+    expect(chain).not.toBeNull()
+    if (!chain) return
+
+    expect(importOf(chain, 'chemicals')).not.toBeNull()
+    expect(exportOf(chain, 'explosives')).not.toBeNull()
+    expect(
+      chain.nodes.some(
+        (node) => node.kind === 'building' && node.buildingId === 'chemical_plant',
+      ),
+    ).toBe(false)
+    expect(chain.warnings).toHaveLength(0)
+    expect(chain.incomplete).toBe(false)
+  })
+
+  it('importe le bitume de l’asphalte sans raffinerie', () => {
+    const chain = computeChain(makeContext(), 'asphalt', 'asphalt_plant', options)
+    expect(chain).not.toBeNull()
+    if (!chain) return
+
+    expect(importOf(chain, 'bitumen')).not.toBeNull()
+    expect(
+      chain.nodes.some(
+        (node) => node.kind === 'building' && node.buildingId === 'oil_refinery',
+      ),
+    ).toBe(false)
+    // L'asphalte n'a pas de prix dans les données : la marge reste indéterminée.
+    expect(chain.margin).toBeNull()
   })
 })

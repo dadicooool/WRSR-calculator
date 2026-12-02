@@ -25,6 +25,21 @@ export interface ChainContext {
   buyMultiplier: number
 }
 
+export interface ChainOptions {
+  /**
+   * When set, only these buildings can produce. Resources whose producers are
+   * all locked are imported at the buy price, without a warning: the data is
+   * known, the building is simply not available yet.
+   */
+  allowedBuildings?: ReadonlySet<string>
+}
+
+function selectBuildings(context: ChainContext, options?: ChainOptions): Building[] {
+  const allowed = options?.allowedBuildings
+  if (!allowed) return context.buildings
+  return context.buildings.filter((building) => allowed.has(building.id))
+}
+
 export interface ChainResourceNode {
   kind: 'resource'
   key: string
@@ -118,8 +133,11 @@ function computeRawResources(
   return raw
 }
 
-export function rawResourceIds(context: ChainContext): Set<string> {
-  const producers = buildProducerMap(context.buildings)
+export function rawResourceIds(
+  context: ChainContext,
+  options?: ChainOptions,
+): Set<string> {
+  const producers = buildProducerMap(selectBuildings(context, options))
   return computeRawResources(context.resourceById, producers)
 }
 
@@ -237,9 +255,13 @@ export function computeChain(
   context: ChainContext,
   productId: string,
   producerId: string,
+  options?: ChainOptions,
 ): ChainResult | null {
-  const producers = buildProducerMap(context.buildings)
-  const buildingById = new Map(context.buildings.map((building) => [building.id, building]))
+  const availableBuildings = selectBuildings(context, options)
+  const producers = buildProducerMap(availableBuildings)
+  const buildingById = new Map(
+    availableBuildings.map((building) => [building.id, building]),
+  )
   const producer = buildingById.get(producerId)
   if (!producer || !hasOutput(producer, productId)) return null
 
@@ -590,11 +612,15 @@ export function computeChain(
   }
 }
 
-export function rankProducts(context: ChainContext): ProductRankingRow[] {
-  const producers = buildProducerMap(context.buildings)
+export function rankProducts(
+  context: ChainContext,
+  options?: ChainOptions,
+): ProductRankingRow[] {
+  const availableBuildings = selectBuildings(context, options)
+  const producers = buildProducerMap(availableBuildings)
   const raw = computeRawResources(context.resourceById, producers)
   const productIds = new Set<string>()
-  for (const building of context.buildings) {
+  for (const building of availableBuildings) {
     for (const resourceId of Object.keys(building.outputs)) {
       productIds.add(resourceId)
     }
@@ -613,7 +639,7 @@ export function rankProducts(context: ChainContext): ProductRankingRow[] {
     let bestProducer: Building | null = null
 
     for (const variant of variants) {
-      const chain = computeChain(context, productId, variant.id)
+      const chain = computeChain(context, productId, variant.id, options)
       if (!chain) continue
       if (!bestChain || !bestProducer) {
         bestChain = chain

@@ -13,13 +13,13 @@
 
 ## État actuel (2026-12-02)
 
-- MVP fonctionnel et déployé : prix, transformation, scénarios, paramètres.
+- MVP fonctionnel et déployé : prix, exportation, scénarios, paramètres.
 - 4 onglets seulement : Prix, Exportation, Scénarios, Paramètres. L'éditeur de
   données (validation, prix, bâtiments, réinitialisation) est une section de
   l'onglet Paramètres, pas un onglet séparé.
 - Interface bilingue FR/EN, devise ₽/$ séparée, sauvegarde `localStorage`.
-- Onglet Exportation (id `transform`) : calculateur existant + **classement des produits par
-  rentabilité** et **schéma de chaîne de production** (`engine/chain.ts`,
+- Onglet Exportation (id `transform`) : **classement des produits par rentabilité**
+  au-dessus du calculateur, plus **schéma de chaîne de production** (`engine/chain.ts`,
   `components/ProductRanking.tsx`, `components/ChainDiagram.tsx`).
   - Tri par défaut : marge de la chaîne complète ÷ nombre total de bâtiments.
   - Les 8 matières premières d'extraction sont exclues de la liste et servent de
@@ -28,6 +28,10 @@
     unitaire le plus bas, producteur final changeable dans le schéma.
   - Produits sans prix (`concrete`, `asphalt`, `uf6`, `nuclear_fuel`) et chaîne
     incomplète (`meat`) marqués « Incomplet », marge « — ».
+  - Switch « Tous les bâtiments » / « Bâtiments de départ » : en mode départ, la
+    chaîne est recalculée avec les 17 bâtiments de `engine/startBuildings.ts` et les
+    étapes verrouillées deviennent des imports (sans avertissement), d'où 15 produits
+    au lieu de 30.
 - 51 icônes de ressources découpées et renommées dans `public/icons/` :
   un PNG transparent de 256×256 par ressource commercialisable, nommé avec l'`id`
   de `src/data/resources.json` (ex. `steel.png`, `uranium_oxide.png`).
@@ -67,6 +71,7 @@ src/
     prices.ts             prix vente/achat, formats FR/EN
     trade.ts              calcul de transformation
     chain.ts              classement produits + chaîne complète (imports → exports)
+    startBuildings.ts     bâtiments débloqués au début (liste de jeu à maintenir)
     scenario.ts           lignes import/export/transformation, totaux
     share.ts              encodage/décodage des scénarios dans l'URL
   components/

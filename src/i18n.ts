@@ -109,9 +109,9 @@ export const fr = {
   'prices.missingPriceHint': 'Cette ressource n’a pas de prix dans le fichier source.',
   'prices.rows': '{count} ressources',
 
-  'transform.title': 'Calculateur de transformation',
+  'transform.title': 'Exportation et rentabilité',
   'transform.subtitle':
-    'Choisis un bâtiment, une quantité et un mode de valorisation pour calculer la marge matière.',
+    'Classement des produits par rentabilité et calculateur de marge pour un bâtiment.',
   'transform.building': 'Bâtiment',
   'transform.selectBuilding': 'Choisir un bâtiment…',
   'transform.mode': 'Base du calcul',
@@ -167,6 +167,12 @@ export const fr = {
   'transform.rankingSubtitle':
     'Marge de la chaîne complète, des matières premières importées au produit exporté. Clique sur un produit pour afficher le schéma.',
   'transform.rankingCount': '{count} produits',
+  'transform.rankingCountFiltered': '{shown} / {total} produits',
+  'transform.rankingStartBuildings': 'Bâtiments de départ',
+  'transform.rankingAllBuildings': 'Tous les bâtiments',
+  'transform.rankingBuildingsFilter': 'Filtrer le classement par bâtiments de départ',
+  'transform.rankingStartHint':
+    'Seuls les bâtiments débloqués au début produisent ; les étapes verrouillées sont achetées au prix d’achat.',
   'transform.rankingSearch': 'Rechercher un produit…',
   'transform.rankingProduct': 'Produit',
   'transform.rankingMarginBuilding': 'Marge/bât.',
@@ -446,9 +452,9 @@ export const en: Record<TranslationKey, string> = {
   'prices.missingPriceHint': 'This resource has no price in the source file.',
   'prices.rows': '{count} resources',
 
-  'transform.title': 'Processing calculator',
+  'transform.title': 'Export and profitability',
   'transform.subtitle':
-    'Pick a building, a quantity and a valuation mode to compute the material margin.',
+    'Product profitability ranking and per-building margin calculator.',
   'transform.building': 'Building',
   'transform.selectBuilding': 'Choose a building…',
   'transform.mode': 'Calculation basis',
@@ -504,6 +510,12 @@ export const en: Record<TranslationKey, string> = {
   'transform.rankingSubtitle':
     'Full-chain margin, from imported raw materials to the exported product. Click a product to display its diagram.',
   'transform.rankingCount': '{count} products',
+  'transform.rankingCountFiltered': '{shown} / {total} products',
+  'transform.rankingStartBuildings': 'Starting buildings',
+  'transform.rankingAllBuildings': 'All buildings',
+  'transform.rankingBuildingsFilter': 'Filter the ranking by starting buildings',
+  'transform.rankingStartHint':
+    'Only starting buildings produce; locked steps are bought at the buy price.',
   'transform.rankingSearch': 'Search a product…',
   'transform.rankingProduct': 'Product',
   'transform.rankingMarginBuilding': 'Margin/bldg.',
