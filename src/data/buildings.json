@@ -1,0 +1,699 @@
+[
+  {
+    "id": "livestock_farm",
+    "nameFr": "Ferme d'élevage",
+    "nameEn": "Livestock farm",
+    "category": "farming",
+    "workers": 50,
+    "power": 3,
+    "water": 14.3,
+    "inputs": {
+      "crops": 20
+    },
+    "outputs": {
+      "livestock": 10
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "small_field",
+    "nameFr": "Petit champ",
+    "nameEn": "Small field",
+    "category": "farming",
+    "workers": 0,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {
+      "crops": 0.09
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "medium_field",
+    "nameFr": "Champ moyen",
+    "nameEn": "Medium field",
+    "category": "farming",
+    "workers": 0,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {
+      "crops": 0.274
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "big_field",
+    "nameFr": "Grand champ",
+    "nameEn": "Big field",
+    "category": "farming",
+    "workers": 0,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {
+      "crops": 0.822
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "food_factory",
+    "nameFr": "Usine alimentaire",
+    "nameEn": "Food factory",
+    "category": "food_goods",
+    "workers": 170,
+    "power": 7.6,
+    "water": 3.4,
+    "inputs": {
+      "crops": 42
+    },
+    "outputs": {
+      "food": 20
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "distillery",
+    "nameFr": "Distillerie",
+    "nameEn": "Distillery",
+    "category": "food_goods",
+    "workers": 100,
+    "power": 13,
+    "water": 2,
+    "inputs": {
+      "crops": 30
+    },
+    "outputs": {
+      "alcohol": 6
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "fabric_factory",
+    "nameFr": "Usine de tissu",
+    "nameEn": "Fabric factory",
+    "category": "food_goods",
+    "workers": 100,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "crops": 20,
+      "chemicals": 0.5
+    },
+    "outputs": {
+      "fabric": 5
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "clothing_factory",
+    "nameFr": "Usine de vêtements",
+    "nameEn": "Clothing factory",
+    "category": "food_goods",
+    "workers": 80,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "fabric": 2.4
+    },
+    "outputs": {
+      "clothes": 1.2
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "slaughterhouse",
+    "nameFr": "Abattoir",
+    "nameEn": "Slaughterhouse",
+    "category": "food_goods",
+    "workers": 50,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "livestock": null
+    },
+    "outputs": {
+      "meat": null
+    },
+    "dlc": "base",
+    "note": "Débits non trouvés"
+  },
+  {
+    "id": "woodcutting_post",
+    "nameFr": "Poste de bûcheronnage",
+    "nameEn": "Woodcutting post",
+    "category": "construction",
+    "workers": 30,
+    "power": 0,
+    "water": 0,
+    "inputs": {},
+    "outputs": {
+      "wood": 189
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "sawmill",
+    "nameFr": "Scierie",
+    "nameEn": "Sawmill",
+    "category": "construction",
+    "workers": 20,
+    "power": 0,
+    "water": 0,
+    "inputs": {
+      "wood": 180
+    },
+    "outputs": {
+      "boards": 140
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "gravel_quarry_40",
+    "nameFr": "Carrière de gravier (40 employés)",
+    "nameEn": "Gravel quarry (40 workers)",
+    "category": "construction",
+    "workers": 40,
+    "power": 9.8,
+    "water": null,
+    "inputs": {},
+    "outputs": {
+      "quarried_stone": 140
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "gravel_quarry_100",
+    "nameFr": "Carrière de gravier (100 employés)",
+    "nameEn": "Gravel quarry (100 workers)",
+    "category": "construction",
+    "workers": 100,
+    "power": 23,
+    "water": 0,
+    "inputs": {},
+    "outputs": {
+      "quarried_stone": 350
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "gravel_plant",
+    "nameFr": "Usine de traitement du gravier",
+    "nameEn": "Gravel processing plant",
+    "category": "construction",
+    "workers": 15,
+    "power": 24,
+    "water": 0.3,
+    "inputs": {
+      "quarried_stone": 120
+    },
+    "outputs": {
+      "gravel": 82
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "gravel_plant_small",
+    "nameFr": "Petite usine de traitement du gravier",
+    "nameEn": "Small gravel processing plant",
+    "category": "construction",
+    "workers": 5,
+    "power": 9.2,
+    "water": 0.1,
+    "inputs": {
+      "quarried_stone": 40
+    },
+    "outputs": {
+      "gravel": 27
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "cement_plant",
+    "nameFr": "Cimenterie",
+    "nameEn": "Cement plant",
+    "category": "construction",
+    "workers": 30,
+    "power": 6.9,
+    "water": 0.6,
+    "inputs": {
+      "coal": 22,
+      "gravel": 210
+    },
+    "outputs": {
+      "cement": 81
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "cement_plant_large",
+    "nameFr": "Grande cimenterie",
+    "nameEn": "Large cement plant",
+    "category": "construction",
+    "workers": 40,
+    "power": 6.3,
+    "water": 0.8,
+    "inputs": {
+      "coal": 28,
+      "gravel": 240
+    },
+    "outputs": {
+      "cement": 108
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "concrete_plant",
+    "nameFr": "Centrale à béton",
+    "nameEn": "Concrete plant",
+    "category": "construction",
+    "workers": 5,
+    "power": 15,
+    "water": 85.1,
+    "inputs": {
+      "gravel": 135,
+      "cement": 30
+    },
+    "outputs": {
+      "concrete": 175
+    },
+    "dlc": "base",
+    "note": "Le béton ne se stocke pas (produit à la demande)"
+  },
+  {
+    "id": "prefab_factory",
+    "nameFr": "Usine de panneaux préfabriqués",
+    "nameEn": "Prefab panel factory",
+    "category": "construction",
+    "workers": 65,
+    "power": 8,
+    "water": 1.3,
+    "inputs": {
+      "cement": 33,
+      "gravel": 65
+    },
+    "outputs": {
+      "prefab_panels": 71
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "asphalt_plant",
+    "nameFr": "Centrale d'asphalte",
+    "nameEn": "Asphalt plant",
+    "category": "construction",
+    "workers": 5,
+    "power": 18,
+    "water": 0.1,
+    "inputs": {
+      "bitumen": 20,
+      "gravel": 125
+    },
+    "outputs": {
+      "asphalt": 145
+    },
+    "dlc": "base",
+    "note": "L'asphalte ne se stocke pas"
+  },
+  {
+    "id": "brick_factory",
+    "nameFr": "Briqueterie",
+    "nameEn": "Brick factory",
+    "category": "construction",
+    "workers": 75,
+    "power": 3,
+    "water": 1.5,
+    "inputs": {
+      "coal": 33
+    },
+    "outputs": {
+      "bricks": 51
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "explosives_factory",
+    "nameFr": "Usine d'explosifs",
+    "nameEn": "Explosives factory",
+    "category": "construction",
+    "workers": 75,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "chemicals": 0.75,
+      "gravel": 2.6
+    },
+    "outputs": {
+      "explosives": 1.2
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "chemical_plant",
+    "nameFr": "Usine chimique",
+    "nameEn": "Chemical plant",
+    "category": "chemicals_oil",
+    "workers": 60,
+    "power": 25,
+    "water": 11.2,
+    "inputs": {
+      "gravel": 0.72,
+      "wood": 0.84,
+      "crops": 0.78,
+      "oil": 1.2
+    },
+    "outputs": {
+      "chemicals": 0.81
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "chemical_plant_large",
+    "nameFr": "Grande usine chimique",
+    "nameEn": "Large chemical plant",
+    "category": "chemicals_oil",
+    "workers": 700,
+    "power": 197,
+    "water": 133,
+    "inputs": {
+      "gravel": 8.4,
+      "wood": 9.8,
+      "crops": 9.1,
+      "oil": 14
+    },
+    "outputs": {
+      "chemicals": 9.4
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "pumpjack",
+    "nameFr": "Pompe à pétrole",
+    "nameEn": "Pumpjack",
+    "category": "chemicals_oil",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {},
+    "outputs": {
+      "oil": 7
+    },
+    "dlc": "base",
+    "note": "Dépend de la qualité du gisement"
+  },
+  {
+    "id": "oil_refinery",
+    "nameFr": "Raffinerie",
+    "nameEn": "Oil refinery",
+    "category": "chemicals_oil",
+    "workers": 500,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "oil": 250
+    },
+    "outputs": {
+      "fuel": 125,
+      "bitumen": 75
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "plastics_factory",
+    "nameFr": "Usine de plastiques",
+    "nameEn": "Plastics factory",
+    "category": "chemicals_oil",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "oil": 27,
+      "chemicals": 2.97
+    },
+    "outputs": {
+      "plastics": 6.6
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "coal_mine",
+    "nameFr": "Mine de charbon",
+    "nameEn": "Coal mine",
+    "category": "mining_metal",
+    "workers": 220,
+    "power": 9.2,
+    "water": 4.4,
+    "inputs": {},
+    "outputs": {
+      "coal_ore": 924
+    },
+    "dlc": "base",
+    "note": "Max 4,2 t/employé/jour, dépend de la qualité du gisement"
+  },
+  {
+    "id": "coal_processing",
+    "nameFr": "Usine de traitement du charbon",
+    "nameEn": "Coal processing plant",
+    "category": "mining_metal",
+    "workers": 15,
+    "power": 15,
+    "water": 0,
+    "inputs": {
+      "coal_ore": 210
+    },
+    "outputs": {
+      "coal": 120
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "iron_mine",
+    "nameFr": "Mine de fer",
+    "nameEn": "Iron mine",
+    "category": "mining_metal",
+    "workers": 250,
+    "power": 11,
+    "water": 5,
+    "inputs": {},
+    "outputs": {
+      "iron_ore": 1000
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "iron_processing",
+    "nameFr": "Usine de traitement du fer",
+    "nameEn": "Iron processing plant",
+    "category": "mining_metal",
+    "workers": 15,
+    "power": 17,
+    "water": 0.3,
+    "inputs": {
+      "iron_ore": 225
+    },
+    "outputs": {
+      "iron": 105
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "steel_mill",
+    "nameFr": "Aciérie",
+    "nameEn": "Steel mill",
+    "category": "mining_metal",
+    "workers": 500,
+    "power": 48,
+    "water": 10,
+    "inputs": {
+      "iron": 200,
+      "coal": 357
+    },
+    "outputs": {
+      "steel": 43
+    },
+    "dlc": "base",
+    "note": "Ratio inhabituel côté source : à vérifier en jeu"
+  },
+  {
+    "id": "mechanical_components_factory",
+    "nameFr": "Usine de composants mécaniques",
+    "nameEn": "Mechanical components factory",
+    "category": "mining_metal",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "steel": 22
+    },
+    "outputs": {
+      "mechanical_components": 15
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "bauxite_mine",
+    "nameFr": "Mine de bauxite",
+    "nameEn": "Bauxite mine",
+    "category": "mining_metal",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {},
+    "outputs": {
+      "raw_bauxite": null
+    },
+    "dlc": "base",
+    "note": "Dépend de la qualité du gisement"
+  },
+  {
+    "id": "bauxite_processing",
+    "nameFr": "Usine de traitement de la bauxite",
+    "nameEn": "Bauxite processing plant",
+    "category": "mining_metal",
+    "workers": 15,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "raw_bauxite": 125
+    },
+    "outputs": {
+      "bauxite": 75
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "alumina_plant",
+    "nameFr": "Usine d'alumine",
+    "nameEn": "Alumina plant",
+    "category": "mining_metal",
+    "workers": 370,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "bauxite": 77,
+      "chemicals": 2.6
+    },
+    "outputs": {
+      "aluminium_oxide": 33
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "aluminium_plant",
+    "nameFr": "Usine d'aluminium",
+    "nameEn": "Aluminium plant",
+    "category": "mining_metal",
+    "workers": 370,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "aluminium_oxide": 52,
+      "chemicals": 2.5
+    },
+    "outputs": {
+      "aluminium": 30
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "electro_components_factory",
+    "nameFr": "Usine de composants électriques",
+    "nameEn": "Electrical components factory",
+    "category": "mining_metal",
+    "workers": 150,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "plastics": 1.5,
+      "steel": 1.5,
+      "chemicals": 1.2
+    },
+    "outputs": {
+      "electro_components": 3.75
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "electronics_assembly",
+    "nameFr": "Atelier d'assemblage électronique",
+    "nameEn": "Electronics assembly workshop",
+    "category": "mining_metal",
+    "workers": 150,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "electro_components": 1.5,
+      "plastics": 2.25,
+      "mechanical_components": 1.5
+    },
+    "outputs": {
+      "electronics": 4.5
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "uranium_mine",
+    "nameFr": "Mine d'uranium",
+    "nameEn": "Uranium mine",
+    "category": "nuclear",
+    "workers": 100,
+    "power": null,
+    "water": null,
+    "inputs": {},
+    "outputs": {
+      "uranium_ore": 75
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "uranium_processing",
+    "nameFr": "Usine de traitement de l'uranium",
+    "nameEn": "Uranium processing plant",
+    "category": "nuclear",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "uranium_ore": 36
+    },
+    "outputs": {
+      "uranium_oxide": 1.7
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "uranium_conversion",
+    "nameFr": "Usine de conversion de l'uranium",
+    "nameEn": "Uranium conversion plant",
+    "category": "nuclear",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "uranium_oxide": 2,
+      "chemicals": 0.21
+    },
+    "outputs": {
+      "uf6": 0.96
+    },
+    "dlc": "base"
+  },
+  {
+    "id": "nuclear_fuel_fabrication",
+    "nameFr": "Fabrication de combustible nucléaire",
+    "nameEn": "Nuclear fuel fabrication",
+    "category": "nuclear",
+    "workers": null,
+    "power": null,
+    "water": null,
+    "inputs": {
+      "uf6": 0.4,
+      "chemicals": 0.75
+    },
+    "outputs": {
+      "nuclear_fuel": 0.095
+    },
+    "dlc": "base"
+  }
+]

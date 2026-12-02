@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "game": "Workers & Resources: Soviet Republic",
+    "units": {"mass": "t/jour", "power": "MWh/jour", "water": "m3/jour", "workers": "nombre d'employés à pleine capacité"},
+    "notes": [
+      "Valeurs à 100% d'efficacité (effectif complet, intrants complets).",
+      "null = valeur non trouvée dans les sources consultées.",
+      "Source principale : Bloxodes (agrégateur communautaire), recoupée avec le wiki officiel Hooded Horse quand c'était possible.",
+      "Les champs (fields) : rendement journalier = récolte annuelle lissée, à fertilité maximale."
+    ]
+  },
+  "buildings": [
+    {"id":"livestock_farm","name":"Ferme d'élevage (Livestock farm)","category":"farming","workers":50,"inputs":{"crops":20},"outputs":{"livestock":10},"power":3,"water":14.3,"dlc":"base"},
+    {"id":"small_field","name":"Petit champ","category":"farming","area_ha":0.36,"workers":0,"inputs":{},"outputs":{"crops":0.09},"power":0,"water":0,"dlc":"base"},
+    {"id":"medium_field","name":"Champ moyen","category":"farming","area_ha":1.57,"workers":0,"inputs":{},"outputs":{"crops":0.274},"power":0,"water":0,"dlc":"base"},
+    {"id":"big_field","name":"Grand champ","category":"farming","area_ha":4.81,"workers":0,"inputs":{},"outputs":{"crops":0.822},"power":0,"water":0,"dlc":"base"},
+
+    {"id":"food_factory","name":"Usine alimentaire","category":"food_goods","workers":170,"inputs":{"crops":42},"outputs":{"food":20},"power":7.6,"water":3.4,"dlc":"base"},
+    {"id":"distillery","name":"Distillerie","category":"food_goods","workers":100,"inputs":{"crops":30},"outputs":{"alcohol":6},"power":13,"water":2,"dlc":"base"},
+    {"id":"fabric_factory","name":"Usine de tissu","category":"food_goods","workers":100,"inputs":{"crops":20,"chemicals":0.5},"outputs":{"fabric":5},"power":0,"water":0,"dlc":"base"},
+    {"id":"clothing_factory","name":"Usine de vêtements","category":"food_goods","workers":80,"inputs":{"fabric":2.4},"outputs":{"clothes":1.2},"power":null,"water":null,"dlc":"base"},
+    {"id":"slaughterhouse","name":"Abattoir","category":"food_goods","workers":50,"inputs":{"livestock":null},"outputs":{"meat":null},"power":null,"water":null,"dlc":"base","note":"Débits non trouvés"},
+
+    {"id":"woodcutting_post","name":"Poste de bûcheronnage","category":"construction","workers":30,"inputs":{},"outputs":{"wood":189},"power":0,"water":0,"dlc":"base"},
+    {"id":"sawmill","name":"Scierie","category":"construction","workers":20,"inputs":{"wood":180},"outputs":{"boards":140},"power":0,"water":0,"dlc":"base"},
+    {"id":"gravel_quarry_40","name":"Carrière de gravier (40 employés)","category":"construction","workers":40,"inputs":{},"outputs":{"quarried_stone":140},"power":9.8,"water":null,"dlc":"base"},
+    {"id":"gravel_quarry_100","name":"Carrière de gravier (100 employés)","category":"construction","workers":100,"inputs":{},"outputs":{"quarried_stone":350},"power":23,"water":0,"dlc":"base"},
+    {"id":"gravel_plant","name":"Usine de traitement du gravier","category":"construction","workers":15,"inputs":{"quarried_stone":120},"outputs":{"gravel":82},"power":24,"water":0.3,"dlc":"base"},
+    {"id":"gravel_plant_small","name":"Petite usine de traitement du gravier","category":"construction","workers":5,"inputs":{"quarried_stone":40},"outputs":{"gravel":27},"power":9.2,"water":0.1,"dlc":"base"},
+    {"id":"cement_plant","name":"Cimenterie","category":"construction","workers":30,"inputs":{"coal":22,"gravel":210},"outputs":{"cement":81},"power":6.9,"water":0.6,"dlc":"base"},
+    {"id":"cement_plant_large","name":"Grande cimenterie","category":"construction","workers":40,"inputs":{"coal":28,"gravel":240},"outputs":{"cement":108},"power":6.3,"water":0.8,"dlc":"base"},
+    {"id":"concrete_plant","name":"Centrale à béton","category":"construction","workers":5,"inputs":{"gravel":135,"cement":30},"outputs":{"concrete":175},"power":15,"water":85.1,"dlc":"base","note":"Le béton ne se stocke pas (produit à la demande)"},
+    {"id":"prefab_factory","name":"Usine de panneaux préfabriqués","category":"construction","workers":65,"inputs":{"cement":33,"gravel":65},"outputs":{"prefab_panels":71},"power":8,"water":1.3,"dlc":"base"},
+    {"id":"asphalt_plant","name":"Centrale d'asphalte","category":"construction","workers":5,"inputs":{"bitumen":20,"gravel":125},"outputs":{"asphalt":145},"power":18,"water":0.1,"dlc":"base","note":"L'asphalte ne se stocke pas"},
+    {"id":"brick_factory","name":"Briqueterie","category":"construction","workers":75,"inputs":{"coal":33},"outputs":{"bricks":51},"power":3,"water":1.5,"dlc":"base"},
+    {"id":"explosives_factory","name":"Usine d'explosifs","category":"construction","workers":75,"inputs":{"chemicals":0.75,"gravel":2.6},"outputs":{"explosives":1.2},"power":null,"water":null,"dlc":"base"},
+
+    {"id":"chemical_plant","name":"Usine chimique","category":"chemicals_oil","workers":60,"inputs":{"gravel":0.72,"wood":0.84,"crops":0.78,"oil":1.2},"outputs":{"chemicals":0.81},"power":25,"water":11.2,"dlc":"base"},
+    {"id":"chemical_plant_large","name":"Grande usine chimique","category":"chemicals_oil","workers":700,"inputs":{"gravel":8.4,"wood":9.8,"crops":9.1,"oil":14},"outputs":{"chemicals":9.4},"power":197,"water":133,"dlc":"base"},
+    {"id":"pumpjack","name":"Pompe à pétrole","category":"chemicals_oil","workers":null,"inputs":{},"outputs":{"oil":7},"power":null,"water":null,"dlc":"base","note":"Dépend de la qualité du gisement"},
+    {"id":"oil_refinery","name":"Raffinerie","category":"chemicals_oil","workers":500,"inputs":{"oil":250},"outputs":{"fuel":125,"bitumen":75},"power":null,"water":null,"dlc":"base"},
+    {"id":"plastics_factory","name":"Usine de plastiques","category":"chemicals_oil","workers":null,"inputs":{"oil":27,"chemicals":2.97},"outputs":{"plastics":6.6},"power":null,"water":null,"dlc":"base"},
+
+    {"id":"coal_mine","name":"Mine de charbon","category":"mining_metal","workers":220,"inputs":{},"outputs":{"coal_ore":924},"power":9.2,"water":4.4,"dlc":"base","note":"Max 4,2 t/employé/jour, dépend de la qualité du gisement"},
+    {"id":"coal_processing","name":"Usine de traitement du charbon","category":"mining_metal","workers":15,"inputs":{"coal_ore":210},"outputs":{"coal":120},"power":15,"water":0,"dlc":"base"},
+    {"id":"iron_mine","name":"Mine de fer","category":"mining_metal","workers":250,"inputs":{},"outputs":{"iron_ore":1000},"power":11,"water":5,"dlc":"base"},
+    {"id":"iron_processing","name":"Usine de traitement du fer","category":"mining_metal","workers":15,"inputs":{"iron_ore":225},"outputs":{"iron":105},"power":17,"water":0.3,"dlc":"base"},
+    {"id":"steel_mill","name":"Aciérie","category":"mining_metal","workers":500,"inputs":{"iron":200,"coal":357},"outputs":{"steel":43},"power":48,"water":10,"dlc":"base","note":"Ratio inhabituel côté source : à vérifier en jeu"},
+    {"id":"mechanical_components_factory","name":"Usine de composants mécaniques","category":"mining_metal","workers":null,"inputs":{"steel":22},"outputs":{"mechanical_components":15},"power":null,"water":null,"dlc":"base"},
+    {"id":"bauxite_mine","name":"Mine de bauxite","category":"mining_metal","workers":null,"inputs":{},"outputs":{"raw_bauxite":null},"power":null,"water":null,"dlc":"base","note":"Dépend de la qualité du gisement"},
+    {"id":"bauxite_processing","name":"Usine de traitement de la bauxite","category":"mining_metal","workers":15,"inputs":{"raw_bauxite":125},"outputs":{"bauxite":75},"power":null,"water":null,"dlc":"base"},
+    {"id":"alumina_plant","name":"Usine d'alumine","category":"mining_metal","workers":370,"inputs":{"bauxite":77,"chemicals":2.6},"outputs":{"aluminium_oxide":33},"power":null,"water":null,"dlc":"base"},
+    {"id":"aluminium_plant","name":"Usine d'aluminium","category":"mining_metal","workers":370,"inputs":{"aluminium_oxide":52,"chemicals":2.5},"outputs":{"aluminium":30},"power":null,"water":null,"dlc":"base"},
+    {"id":"electro_components_factory","name":"Usine de composants électriques","category":"mining_metal","workers":150,"inputs":{"plastics":1.5,"steel":1.5,"chemicals":1.2},"outputs":{"electro_components":3.75},"power":null,"water":null,"dlc":"base"},
+    {"id":"electronics_assembly","name":"Atelier d'assemblage électronique","category":"mining_metal","workers":150,"inputs":{"electro_components":1.5,"plastics":2.25,"mechanical_components":1.5},"outputs":{"electronics":4.5},"power":null,"water":null,"dlc":"base"},
+
+    {"id":"uranium_mine","name":"Mine d'uranium","category":"nuclear","workers":100,"inputs":{},"outputs":{"uranium_ore":75},"power":null,"water":null,"dlc":"base"},
+    {"id":"uranium_processing","name":"Usine de traitement de l'uranium","category":"nuclear","workers":null,"inputs":{"uranium_ore":36},"outputs":{"uranium_oxide":1.7},"power":null,"water":null,"dlc":"base"},
+    {"id":"uranium_conversion","name":"Usine de conversion de l'uranium","category":"nuclear","workers":null,"inputs":{"uranium_oxide":2,"chemicals":0.21},"outputs":{"uf6":0.96},"power":null,"water":null,"dlc":"base"},
+    {"id":"nuclear_fuel_fabrication","name":"Fabrication de combustible nucléaire","category":"nuclear","workers":null,"inputs":{"uf6":0.4,"chemicals":0.75},"outputs":{"nuclear_fuel":0.095},"power":null,"water":null,"dlc":"base"}
+  ],
+  "partial_utilities_and_housing": [
+    {"id":"coal_power_plant","name":"Centrale à charbon","workers":20,"outputs":{"power_MWh":1400},"inputs":{"coal":24,"water_m3":0.40},"confidence":"faible : unités du wiki ambiguës"},
+    {"id":"nuclear_power_plant_single","name":"Centrale nucléaire (1 réacteur)","workers":"40 / 20 (2 valeurs sur le wiki)","outputs":{"power_MWh":4680,"nuclear_waste":0.02},"confidence":"faible : combustible consommé non trouvé"},
+    {"id":"water_treatment_small","name":"Station de traitement d'eau (petite)","workers":5,"outputs":{"water_m3":120},"confidence":"moyenne"},
+    {"id":"sewage_treatment_small","name":"Station d'épuration (petite)","workers":10,"confidence":"faible : débits ambigus"},
+    {"id":"sewage_treatment_big","name":"Station d'épuration (grande)","workers":20,"confidence":"faible : débits ambigus"},
+    {"id":"flats_prefab","name":"Immeuble préfabriqué (moyen)","residents_cap":75,"power_MWh":4.4,"heat_tank_m3":5,"water_m3":3.29,"quality_pct":83,"confidence":"moyenne"},
+    {"id":"flats_large_type464","name":"Grand immeuble (type 464, khrouchtchevka)","residents_cap":138,"power_MWh":8.3,"heat_tank_m3":9,"water_m3":6.21,"quality_pct":68,"confidence":"moyenne"}
+  ]
+}
