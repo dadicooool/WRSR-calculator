@@ -4,6 +4,9 @@ import { priceFor, sellPrice } from './prices'
 const EPSILON = 1e-9
 const MAX_ITERATIONS = 60
 
+/** Game months are 30 days long: used to project daily margins onto a month. */
+export const DAYS_PER_MONTH = 30
+
 export type ChainResourceRole = 'import' | 'export' | 'byproduct' | 'intermediate'
 
 export type ChainWarningCode =
@@ -97,8 +100,10 @@ export interface ProductRankingRow {
   resource: Resource
   producer: Building
   outputRate: number | null
-  /** Chain margin (exports − imports) divided by the total number of buildings. */
+  /** Chain margin (exports − imports) divided by the total number of buildings, per day. */
   marginPerBuilding: number | null
+  /** marginPerBuilding projected over a 30-day month. */
+  marginPerMonth: number | null
   /** Margin attributed to this product for one final building. */
   productMargin: number | null
   marginPct: number | null
@@ -665,12 +670,15 @@ export function rankProducts(
 
     if (!bestChain || !bestProducer) continue
 
+    const marginPerBuilding = perBuildingMargin(bestChain)
     rows.push({
       productId,
       resource,
       producer: bestProducer,
       outputRate: bestProducer.outputs[productId] ?? null,
-      marginPerBuilding: perBuildingMargin(bestChain),
+      marginPerBuilding,
+      marginPerMonth:
+        marginPerBuilding != null ? marginPerBuilding * DAYS_PER_MONTH : null,
       productMargin: bestChain.productMargin,
       marginPct: bestChain.productMarginPct,
       marginPerTon: bestChain.productMarginPerTon,

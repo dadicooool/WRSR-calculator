@@ -165,7 +165,7 @@ export const fr = {
     'Ratio de l’aciérie inhabituel dans les données : 357 t de charbon + 200 t de fer pour 43 t d’acier. À vérifier en jeu.',
   'transform.rankingTitle': 'Produits classés par rentabilité',
   'transform.rankingSubtitle':
-    'Marge de la chaîne complète, des matières premières importées au produit exporté. Clique sur un produit pour afficher le schéma.',
+    'Marge de la chaîne complète, des matières premières importées au produit exporté. Clique sur plusieurs produits pour comparer leurs schémas.',
   'transform.rankingCount': '{count} produits',
   'transform.rankingCountFiltered': '{shown} / {total} produits',
   'transform.rankingStartBuildings': 'Bâtiments de départ',
@@ -175,9 +175,12 @@ export const fr = {
     'Seuls les bâtiments débloqués au début produisent ; les étapes verrouillées sont achetées au prix d’achat.',
   'transform.rankingSearch': 'Rechercher un produit…',
   'transform.rankingProduct': 'Produit',
-  'transform.rankingMarginBuilding': 'Marge/bât.',
-  'transform.rankingMarginBuildingFull':
-    'Marge de la chaîne complète (imports → exports) divisée par le nombre total de bâtiments, par jour',
+  'transform.rankingSelect': 'Sélectionner {product}',
+  'transform.rankingSelected': '{count} sélectionnés',
+  'transform.rankingClear': 'Tout effacer',
+  'transform.rankingMarginMonth': 'Marge/mois',
+  'transform.rankingMarginMonthFull':
+    'Marge de la chaîne complète (imports → exports) divisée par le nombre total de bâtiments, sur 30 jours',
   'transform.rankingMarginPct': 'Marge %',
   'transform.rankingMarginPctFull':
     'Marge de la chaîne rapportée aux revenus des exportations',
@@ -187,7 +190,10 @@ export const fr = {
   'transform.rankingIncomplete': 'Incomplet',
   'transform.rankingEmpty': 'Aucun produit trouvé.',
   'transform.rankingNoSelection':
-    'Clique sur un produit pour afficher sa chaîne de production.',
+    'Clique sur un ou plusieurs produits pour afficher leurs chaînes de production.',
+  'transform.rankingCompare': 'Comparaison',
+  'transform.rankingSteps': 'Étapes',
+  'transform.rankingImports': 'Imports',
   'transform.rankingNote':
     'Coûts répartis au prorata des revenus pour les bâtiments à plusieurs sorties. Les matières premières sont exclues de la liste et servent de points d’importation.',
 
@@ -508,7 +514,7 @@ export const en: Record<TranslationKey, string> = {
     'Unusual steel mill ratio in the data: 357 t coal + 200 t iron for 43 t steel. Check in game.',
   'transform.rankingTitle': 'Products ranked by profitability',
   'transform.rankingSubtitle':
-    'Full-chain margin, from imported raw materials to the exported product. Click a product to display its diagram.',
+    'Full-chain margin, from imported raw materials to the exported product. Click several products to compare their diagrams.',
   'transform.rankingCount': '{count} products',
   'transform.rankingCountFiltered': '{shown} / {total} products',
   'transform.rankingStartBuildings': 'Starting buildings',
@@ -518,9 +524,12 @@ export const en: Record<TranslationKey, string> = {
     'Only starting buildings produce; locked steps are bought at the buy price.',
   'transform.rankingSearch': 'Search a product…',
   'transform.rankingProduct': 'Product',
-  'transform.rankingMarginBuilding': 'Margin/bldg.',
-  'transform.rankingMarginBuildingFull':
-    'Full-chain margin (imports → exports) divided by the total number of buildings, per day',
+  'transform.rankingSelect': 'Select {product}',
+  'transform.rankingSelected': '{count} selected',
+  'transform.rankingClear': 'Clear all',
+  'transform.rankingMarginMonth': 'Margin/month',
+  'transform.rankingMarginMonthFull':
+    'Full-chain margin (imports → exports) divided by the total number of buildings, over 30 days',
   'transform.rankingMarginPct': 'Margin %',
   'transform.rankingMarginPctFull':
     'Chain margin relative to export revenue',
@@ -530,7 +539,10 @@ export const en: Record<TranslationKey, string> = {
   'transform.rankingIncomplete': 'Incomplete',
   'transform.rankingEmpty': 'No product found.',
   'transform.rankingNoSelection':
-    'Click a product to display its production chain.',
+    'Click one or several products to display their production chains.',
+  'transform.rankingCompare': 'Comparison',
+  'transform.rankingSteps': 'Steps',
+  'transform.rankingImports': 'Imports',
   'transform.rankingNote':
     'Costs are allocated by revenue share for buildings with several outputs. Raw materials are excluded from the list and used as import points.',
 

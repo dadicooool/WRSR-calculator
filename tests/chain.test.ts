@@ -4,6 +4,7 @@ import {
   computeChain,
   rankProducts,
   rawResourceIds,
+  DAYS_PER_MONTH,
   type ChainContext,
 } from '../src/engine/chain'
 import { START_BUILDINGS } from '../src/engine/startBuildings'
@@ -171,6 +172,10 @@ describe('rankProducts', () => {
 
     expect(row.totalBuildings).toBeCloseTo(chain.totalBuildings, 6)
     expect(row.marginPerBuilding).toBeCloseTo(chain.margin! / chain.totalBuildings, 6)
+    expect(row.marginPerMonth).toBeCloseTo(
+      (chain.margin! / chain.totalBuildings) * DAYS_PER_MONTH,
+      6,
+    )
     expect(row.productMargin).toBeCloseTo(chain.margin!, 6)
   })
 

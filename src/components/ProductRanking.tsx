@@ -17,6 +17,7 @@ import {
   computeChain,
   rankProducts,
   type ChainContext,
+  type ChainResult,
   type ProductRankingRow,
 } from '../engine/chain'
 import { START_BUILDINGS } from '../engine/startBuildings'
@@ -24,7 +25,7 @@ import type { TranslationKey } from '../i18n'
 import { ChainDiagram } from './ChainDiagram'
 import { ResourceBadge } from './ResourceBadge'
 
-type SortKey = 'margin' | 'pct' | 'ton'
+type SortKey = 'month' | 'pct' | 'ton'
 type SortDir = 'asc' | 'desc'
 
 interface Props {
@@ -37,14 +38,25 @@ interface Props {
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 }
 
+interface SelectedProduct {
+  productId: string
+  producerId: string
+}
+
 function buildingName(building: Building, lang: Lang): string {
   return lang === 'fr' ? building.nameFr : building.nameEn
 }
 
 function sortValue(row: ProductRankingRow, key: SortKey): number | null {
-  if (key === 'margin') return row.marginPerBuilding
+  if (key === 'month') return row.marginPerMonth
   if (key === 'pct') return row.marginPct
   return row.marginPerTon
+}
+
+/** Upstream building types, excluding the final building itself. */
+function upstreamSteps(chain: ChainResult): number {
+  const buildingTypes = chain.nodes.filter((node) => node.kind === 'building').length
+  return Math.max(0, buildingTypes - 1)
 }
 
 export function ProductRanking({
@@ -57,13 +69,10 @@ export function ProductRanking({
   t,
 }: Props) {
   const [search, setSearch] = useState('')
-  const [sortKey, setSortKey] = useState<SortKey>('margin')
+  const [sortKey, setSortKey] = useState<SortKey>('month')
   const [sortDir, setSortDir] = useState<SortDir>('desc')
-  const [startOnly, setStartOnly] = useState(false)
-  const [selection, setSelection] = useState<{
-    productId: string
-    producerId: string
-  } | null>(null)
+  const [startOnly, setStartOnly] = useState(true)
+  const [selected, setSelected] = useState<SelectedProduct[]>([])
 
   const context = useMemo<ChainContext>(
     () => ({ buildings, resourceById, currency, priceMode, buyMultiplier }),
@@ -125,29 +134,40 @@ export function ProductRanking({
     })
   }, [rows, search, sortKey, sortDir, lang])
 
-  const selectedRow = selection
-    ? rows.find((row) => row.productId === selection.productId) ?? null
-    : null
+  const chainCards = useMemo(
+    () =>
+      selected.flatMap((item) => {
+        const row = rows.find((entry) => entry.productId === item.productId)
+        if (!row) return []
 
-  const producerOptions = selection
-    ? producersByProduct.get(selection.productId) ?? []
-    : []
+        const producerOptions = producersByProduct.get(item.productId) ?? []
+        const activeProducerId = producerOptions.some(
+          (building) => building.id === item.producerId,
+        )
+          ? item.producerId
+          : row.producer.id
+        const producer =
+          producerOptions.find((building) => building.id === activeProducerId) ??
+          row.producer
+        const chain = computeChain(context, item.productId, activeProducerId, {
+          allowedBuildings,
+        })
+        if (!chain) return []
 
-  const activeProducerId = useMemo(() => {
-    if (!selection) return null
-    const exists = producerOptions.some((building) => building.id === selection.producerId)
-    return exists ? selection.producerId : selectedRow?.producer.id ?? null
-  }, [selection, producerOptions, selectedRow])
-
-  const chain = useMemo(() => {
-    if (!selection || !activeProducerId) return null
-    return computeChain(context, selection.productId, activeProducerId, {
-      allowedBuildings,
-    })
-  }, [context, selection, activeProducerId, allowedBuildings])
-
-  const activeProducer =
-    producerOptions.find((building) => building.id === activeProducerId) ?? null
+        return [
+          {
+            productId: item.productId,
+            resource: row.resource,
+            producer,
+            producerOptions,
+            activeProducerId,
+            marginPerMonth: row.marginPerMonth,
+            chain,
+          },
+        ]
+      }),
+    [selected, rows, producersByProduct, context, allowedBuildings],
+  )
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -161,8 +181,27 @@ export function ProductRanking({
   const sortIndicator = (key: SortKey) =>
     sortKey === key ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''
 
-  const selectRow = (row: ProductRankingRow) => {
-    setSelection({ productId: row.productId, producerId: row.producer.id })
+  const toggleProduct = (row: ProductRankingRow) => {
+    setSelected((previous) =>
+      previous.some((item) => item.productId === row.productId)
+        ? previous.filter((item) => item.productId !== row.productId)
+        : [
+            ...previous,
+            { productId: row.productId, producerId: row.producer.id },
+          ],
+    )
+  }
+
+  const removeProduct = (productId: string) => {
+    setSelected((previous) => previous.filter((item) => item.productId !== productId))
+  }
+
+  const changeProducer = (productId: string, producerId: string) => {
+    setSelected((previous) =>
+      previous.map((item) =>
+        item.productId === productId ? { ...item, producerId } : item,
+      ),
+    )
   }
 
   return (
@@ -210,6 +249,20 @@ export function ProductRanking({
               : t('transform.rankingAllBuildings')}
           </span>
         </button>
+        {chainCards.length > 0 && (
+          <>
+            <span className="pill pill--small">
+              {t('transform.rankingSelected', { count: chainCards.length })}
+            </span>
+            <button
+              type="button"
+              className="ranking-clear"
+              onClick={() => setSelected([])}
+            >
+              {t('transform.rankingClear')}
+            </button>
+          </>
+        )}
       </div>
 
       {startOnly && (
@@ -229,11 +282,11 @@ export function ProductRanking({
                     <button
                       type="button"
                       className="sort-button"
-                      title={t('transform.rankingMarginBuildingFull')}
-                      onClick={() => toggleSort('margin')}
+                      title={t('transform.rankingMarginMonthFull')}
+                      onClick={() => toggleSort('month')}
                     >
-                      {t('transform.rankingMarginBuilding')}
-                      {sortIndicator('margin')}
+                      {t('transform.rankingMarginMonth')}
+                      {sortIndicator('month')}
                     </button>
                   </th>
                   <th className="numeric">
@@ -262,23 +315,34 @@ export function ProductRanking({
               </thead>
               <tbody>
                 {filteredRows.map((row) => {
-                  const isSelected =
-                    selection?.productId === row.productId
+                  const isSelected = selected.some(
+                    (item) => item.productId === row.productId,
+                  )
                   return (
                     <tr
                       key={row.productId}
                       className={isSelected ? 'is-selected' : undefined}
-                      onClick={() => selectRow(row)}
+                      onClick={() => toggleProduct(row)}
                       tabIndex={0}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault()
-                          selectRow(row)
+                          toggleProduct(row)
                         }
                       }}
                     >
                       <td>
                         <div className="resource-cell">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            aria-label={t('transform.rankingSelect', {
+                              product: resourceName(row.resource, lang),
+                            })}
+                            onClick={(event) => event.stopPropagation()}
+                            onKeyDown={(event) => event.stopPropagation()}
+                            onChange={() => toggleProduct(row)}
+                          />
                           <ResourceBadge resource={row.resource} lang={lang} size="sm" />
                           <div className="ranking-product">
                             <strong>{resourceName(row.resource, lang)}</strong>
@@ -299,12 +363,12 @@ export function ProductRanking({
                       </td>
                       <td
                         className={`numeric ${
-                          row.marginPerBuilding != null && row.marginPerBuilding < 0
+                          row.marginPerMonth != null && row.marginPerMonth < 0
                             ? 'negative'
                             : ''
                         }`}
                       >
-                        {formatMoney(row.marginPerBuilding, currency, lang)}
+                        {formatMoney(row.marginPerMonth, currency, lang)}
                       </td>
                       <td className="numeric">{formatPercent(row.marginPct, lang)}</td>
                       <td className="numeric">
@@ -322,57 +386,82 @@ export function ProductRanking({
         </div>
 
         <div className="ranking-chain">
-          {chain && selectedRow && activeProducer && activeProducerId ? (
-            <div className="chain-panel">
-              <div className="chain-header">
-                <div className="resource-cell">
-                  <ResourceBadge resource={selectedRow.resource} lang={lang} size="md" />
-                  <div>
-                    <h4>{resourceName(selectedRow.resource, lang)}</h4>
-                    <p className="muted small">
-                      {buildingName(activeProducer, lang)} ·{' '}
-                      {formatRate(chain.productRate, lang)} t/j
-                    </p>
-                  </div>
-                </div>
-                <div className="chain-header-actions">
-                  {producerOptions.length > 1 && (
-                    <label className="field">
-                      <span>{t('chain.producer')}</span>
-                      <select
-                        value={activeProducerId}
-                        onChange={(event) =>
-                          setSelection({
-                            productId: selectedRow.productId,
-                            producerId: event.target.value,
-                          })
-                        }
-                      >
-                        {producerOptions.map((building) => (
-                          <option key={building.id} value={building.id}>
-                            {buildingName(building, lang)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                  <button
-                    type="button"
-                    className="icon-button"
-                    onClick={() => setSelection(null)}
-                    aria-label={t('common.close')}
-                  >
-                    ×
-                  </button>
+          {chainCards.length > 0 ? (
+            <>
+              <div className="ranking-compare">
+                <strong className="ranking-compare-title">
+                  {t('transform.rankingCompare')}
+                </strong>
+                <div className="ranking-compare-grid">
+                  {chainCards.map((card) => (
+                    <div className="compare-item" key={card.productId}>
+                      <ResourceBadge resource={card.resource} lang={lang} size="sm" />
+                      <div className="compare-item-body">
+                        <strong>{resourceName(card.resource, lang)}</strong>
+                        <span className="muted small">
+                          {formatMoney(card.marginPerMonth, currency, lang)} ·{' '}
+                          {t('chain.buildingsShort', {
+                            count: formatNumber(card.chain.totalBuildings, lang, 2),
+                          })}{' '}
+                          · {t('transform.rankingSteps')} {upstreamSteps(card.chain)} ·{' '}
+                          {t('transform.rankingImports')} {card.chain.imports.length}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <ChainDiagram
-                chain={chain}
-                lang={lang}
-                currency={currency}
-                t={t}
-              />
-            </div>
+
+              {chainCards.map((card) => (
+                <div className="chain-panel" key={card.productId}>
+                  <div className="chain-header">
+                    <div className="resource-cell">
+                      <ResourceBadge resource={card.resource} lang={lang} size="md" />
+                      <div>
+                        <h4>{resourceName(card.resource, lang)}</h4>
+                        <p className="muted small">
+                          {buildingName(card.producer, lang)} ·{' '}
+                          {formatRate(card.chain.productRate, lang)} t/j
+                        </p>
+                      </div>
+                    </div>
+                    <div className="chain-header-actions">
+                      {card.producerOptions.length > 1 && (
+                        <label className="field">
+                          <span>{t('chain.producer')}</span>
+                          <select
+                            value={card.activeProducerId}
+                            onChange={(event) =>
+                              changeProducer(card.productId, event.target.value)
+                            }
+                          >
+                            {card.producerOptions.map((building) => (
+                              <option key={building.id} value={building.id}>
+                                {buildingName(building, lang)}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+                      <button
+                        type="button"
+                        className="icon-button"
+                        onClick={() => removeProduct(card.productId)}
+                        aria-label={t('common.close')}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  </div>
+                  <ChainDiagram
+                    chain={card.chain}
+                    lang={lang}
+                    currency={currency}
+                    t={t}
+                  />
+                </div>
+              ))}
+            </>
           ) : (
             <div className="empty-state ranking-empty">
               <p>{t('transform.rankingNoSelection')}</p>
