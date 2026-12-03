@@ -86,8 +86,8 @@ function applyOverrides(
 }
 
 const TABS: { id: Tab; label: TranslationKey }[] = [
-  { id: 'prices', label: 'nav.prices' },
   { id: 'transform', label: 'nav.transform' },
+  { id: 'prices', label: 'nav.prices' },
   { id: 'scenarios', label: 'nav.scenarios' },
   { id: 'settings', label: 'nav.settings' },
 ]
@@ -107,7 +107,7 @@ export default function App() {
     STORAGE.scenario,
     () => emptyScenario('fr'),
   )
-  const [tab, setTab] = useState<Tab>('prices')
+  const [tab, setTab] = useState<Tab>('transform')
   const [selectedResourceId, setSelectedResourceId] = useState<string | null>(null)
 
   useEffect(() => {

@@ -10,7 +10,7 @@ Site statique React + Vite + TypeScript, hébergé sur GitHub Pages :
 
 - **Prix** : table triable et filtrable des ressources, prix de vente et prix d'achat (110 % du
   prix de vente par défaut), fiches producteurs/consommateurs.
-- **Exportation** : classement des produits par rentabilité (avec switch « Tous les bâtiments »
+- **Exportation** (onglet principal, ouvert par défaut) : classement des produits par rentabilité (avec switch « Tous les bâtiments »
   / « Bâtiments de départ ») au-dessus du calcul de marge matière pour un bâtiment (quantité
   produite ou nombre de bâtiments), intrants valorisés au prix d'achat ou au prix de vente, et
   schéma de la chaîne complète, des matières premières importées au produit exporté.
