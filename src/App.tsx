@@ -93,7 +93,7 @@ const TABS: { id: Tab; label: TranslationKey }[] = [
 ]
 
 export default function App() {
-  const [lang, setLang] = usePersistentState<Lang>(STORAGE.lang, 'fr')
+  const [lang, setLang] = usePersistentState<Lang>(STORAGE.lang, 'en')
   const [currency, setCurrency] = usePersistentState<Currency>(STORAGE.currency, 'RUB')
   const [buyMultiplier, setBuyMultiplier] = usePersistentState<number>(
     STORAGE.buyMultiplier,
@@ -105,7 +105,7 @@ export default function App() {
   )
   const [scenario, setScenario] = usePersistentState<Scenario>(
     STORAGE.scenario,
-    () => emptyScenario('fr'),
+    () => emptyScenario('en'),
   )
   const [tab, setTab] = useState<Tab>('transform')
   const [selectedResourceId, setSelectedResourceId] = useState<string | null>(null)
@@ -129,7 +129,7 @@ export default function App() {
     }
   }, [overrides])
 
-  const safeLang: Lang = lang === 'en' ? 'en' : 'fr'
+  const safeLang: Lang = lang === 'fr' ? 'fr' : 'en'
   const safeCurrency: Currency = currency === 'USD' ? 'USD' : 'RUB'
   const safeMultiplier =
     Number.isFinite(buyMultiplier) && buyMultiplier > 0 ? buyMultiplier : 1.1

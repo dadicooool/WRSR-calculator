@@ -75,7 +75,7 @@ export function createId(): string {
   return `id-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
 }
 
-export function emptyScenario(lang: 'fr' | 'en' = 'fr'): Scenario {
+export function emptyScenario(lang: 'fr' | 'en' = 'en'): Scenario {
   return {
     id: createId(),
     name: lang === 'fr' ? 'Nouveau scénario' : 'New scenario',
