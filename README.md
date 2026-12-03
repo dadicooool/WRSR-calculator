@@ -1,72 +1,59 @@
 # WRSR Calculator
 
-Outil communautaire non officiel pour planifier le commerce et les chaînes de production dans
+An unofficial community tool for planning trade and production chains in
 **Workers & Resources: Soviet Republic**.
 
-Site statique React + Vite + TypeScript, hébergé sur GitHub Pages :
-<https://dadicooool.github.io/WRSR-calculator/>
+Run it in your browser: <https://dadicooool.github.io/WRSR-calculator/>
 
-## Fonctionnalités
+Developed with AI assistance: **OpenCode**, using the **Big Pickle** model.
 
-- **Prix** : table triable et filtrable des ressources, prix de vente et prix d'achat (110 % du
-  prix de vente par défaut), fiches producteurs/consommateurs.
-- **Exportation** (onglet principal, ouvert par défaut) : classement des produits par rentabilité
-  (marge/mois, switch « Tous les bâtiments » / « Bâtiments de départ » actif par défaut sur ces
-  derniers) au-dessus du calcul de marge matière pour un bâtiment (quantité produite ou nombre de
-  bâtiments), intrants valorisés au prix d'achat ou au prix de vente. Sélection multiple : les
-  schémas des chaînes complètes s'empilent avec une bande de comparaison pour choisir selon la
-  complexité.
-- **Scénarios** : combinaison de lignes de transformation, d'import et d'export ; totaux séparés
-  en roubles et en dollars, sans conversion.
-- **Paramètres** : langue, devise, multiplicateur d'achat, à propos, et **données** (rapport de
-  validation, édition des prix et des valeurs manquantes, réinitialisation). Tout est sauvegardé
-  localement ; export/import JSON des scénarios et liens de partage.
-- **FR / EN** : interface bilingue, devise par défaut configurable.
+## What you can do
 
-## Règles de calcul
+- **Prices**: browse every resource, compare sell and buy prices, and see which
+  buildings produce or consume each resource. Search and sort the table to find
+  what you need.
+- **Export** (default tab): rank products by profitability per month, switch
+  between all buildings and the buildings available at the start of a game, and
+  select several products to display and compare their full production chains.
+  A per-building calculator below the ranking estimates the material margin for
+  a chosen output and quantity.
+- **Scenarios**: combine transformation, import and export lines to plan a
+  settlement. Totals are shown separately in roubles and dollars.
+- **Settings**: choose the language and currency, adjust the buy multiplier, edit
+  missing prices or building data, and reset your changes.
+- **French and English interface**, selectable at any time.
 
-- Les prix du fichier source sont des **prix de vente**.
-- Le **prix d'achat** = prix de vente × multiplicateur (1,10 par défaut).
-- Roubles et dollars sont **totalement séparés** : aucune conversion de change.
-- La marge ne déduit que les **matériaux**. Employés, électricité et eau sont affichés à titre
-  informatif.
-- Les prix négatifs (déchets) suivent la même règle mathématique et déclenchent un avertissement.
+## How calculations work
 
-## Données
+- Prices in the source data are **sell prices**.
+- The **buy price** is the sell price multiplied by the buy multiplier
+  (1.10 by default). You can change this multiplier in Settings.
+- Roubles and dollars are **kept separate**: the calculator never converts
+  between currencies.
+- Margin only deducts **material costs**. Workers, electricity and water are
+  displayed for information and are not subtracted.
+- Negative prices (for example waste) follow the same mathematical rule and
+  display a warning.
+- Monthly margins assume a **30-day month**.
 
-Les données normalisées sont générées dans `src/data/` à partir des fichiers de `data/source/` :
+## Your data
 
-```bash
-npm run data
-```
+The calculator runs entirely in your browser. Settings, data edits and scenarios
+are saved locally, with no account and no backend. Scenarios can also be exported
+and imported as JSON files or shared by link.
 
-Sources communautaires (Bloxodes, wiki officiel Hooded Horse). Les valeurs restent des
-estimations à vérifier en jeu ; l'outil n'est pas affilié aux développeurs.
+## Data sources and accuracy
 
-## Icônes
+Prices and production data are based on community sources (Bloxodes and the
+official Hooded Horse wiki). Values are estimates and may differ from your game
+version; check important figures in game before relying on them.
 
-Les planches `data/source/icones1.jpg` et `icones2.jpg` sont découpées en 52 PNG
-transparents, numérotés dans `public/icons/`. Voir `data/icons/README.md` et la planche de
-contrôle `data/icons/_preview.png` pour les identifier avant renommage.
+## Credits
 
-```bash
-npm run icons   # nécessite Python 3, Pillow et numpy
-```
+Thanks to the community sources and to the players who share game data.
 
-## Développement
+## Disclaimer
 
-```bash
-npm install
-npm run data
-npm run dev      # serveur local
-npm test         # tests Vitest (moteur de chaîne + rendu des composants)
-npm run build    # vérification TypeScript + build de production
-npm run preview  # prévisualisation du build
-```
-
-Le déploiement est automatique sur `main` via `.github/workflows/deploy.yml`.
-
-## Licence
-
-Projet communautaire à but informatif. Les noms et données du jeu appartiennent à leurs
-détenteurs respectifs.
+This is an unofficial community project provided for informational purposes. It
+is not affiliated with the developers or publishers of *Workers & Resources:
+Soviet Republic*. Game names, data and assets belong to their respective owners.
