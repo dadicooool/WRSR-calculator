@@ -1,7 +1,6 @@
 export type Lang = 'fr' | 'en'
 export type Currency = 'RUB' | 'USD'
-export type PriceMode = 'buy' | 'sell'
-export type Tab = 'prices' | 'transform' | 'scenarios' | 'settings'
+export type Tab = 'prices' | 'transform' | 'city' | 'settings'
 
 export interface Resource {
   id: string
@@ -55,7 +54,6 @@ export interface Meta {
   generatedAt: string
   game: string
   dataVersion: string
-  buyMultiplier: number
   resourceCount: number
   buildingCount: number
   validation: Validation
@@ -64,6 +62,8 @@ export interface Meta {
 export interface ResourceOverride {
   sellRub?: number | null
   sellUsd?: number | null
+  buyRub?: number | null
+  buyUsd?: number | null
   tradeable?: boolean
 }
 

@@ -1,4 +1,4 @@
-import type { Currency, Lang, PriceMode, Resource } from './types'
+import type { Currency, Lang, Resource } from './types'
 
 export function resourceName(resource: Resource, lang: Lang): string {
   return lang === 'fr' ? resource.nameFr : resource.nameEn
@@ -8,24 +8,14 @@ export function sellPrice(resource: Resource, currency: Currency): number | null
   return currency === 'RUB' ? resource.sellRub : resource.sellUsd
 }
 
-export function buyPrice(
-  resource: Resource,
-  currency: Currency,
-  multiplier: number,
-): number | null {
-  const sell = sellPrice(resource, currency)
-  return sell == null ? null : sell * multiplier
-}
-
-export function priceFor(
-  resource: Resource,
-  currency: Currency,
-  mode: PriceMode,
-  multiplier: number,
-): number | null {
-  return mode === 'buy'
-    ? buyPrice(resource, currency, multiplier)
-    : sellPrice(resource, currency)
+/**
+ * Buying prices are explicit in the data (`buyRub` / `buyUsd`). Older data
+ * files only provided selling prices, so fall back to the selling price instead
+ * of applying a hidden multiplier: the import screen reports what was updated.
+ */
+export function buyPrice(resource: Resource, currency: Currency): number | null {
+  const buy = currency === 'RUB' ? resource.buyRub : resource.buyUsd
+  return buy ?? sellPrice(resource, currency)
 }
 
 const locale = (lang: Lang) => (lang === 'fr' ? 'fr-FR' : 'en-US')

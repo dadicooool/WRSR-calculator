@@ -22,8 +22,7 @@ function isScenarioLine(value: unknown): value is ScenarioLine {
       typeof line.buildingId === 'string' &&
       (line.mode === 'output' || line.mode === 'buildings') &&
       typeof line.amount === 'number' &&
-      (line.currency === 'RUB' || line.currency === 'USD') &&
-      (line.priceMode === 'buy' || line.priceMode === 'sell')
+      (line.currency === 'RUB' || line.currency === 'USD')
     )
   }
   if (line.kind === 'import' || line.kind === 'export') {

@@ -6,15 +6,22 @@ import type {
   Meta,
   Overrides,
   Resource,
+  ResourceOverride,
   Tab,
 } from './engine/types'
 import { emptyOverrides } from './engine/types'
-import { emptyScenario, type Scenario, type TransformScenarioLine } from './engine/scenario'
+import type { Scenario } from './engine/scenario'
 import { isScenario, decodeScenario } from './engine/share'
+import {
+  emptyCityProject,
+  isCityProject,
+  type CityProject,
+  type CityTarget,
+} from './engine/city'
 import { translate, type TranslationKey } from './i18n'
 import { PriceTable } from './components/PriceTable'
 import { TransformCalculator } from './components/TransformCalculator'
-import { ScenarioPanel } from './components/ScenarioPanel'
+import { CityPanel } from './components/CityPanel'
 import { SettingsPanel } from './components/SettingsPanel'
 import resourcesJson from './data/resources.json'
 import buildingsJson from './data/buildings.json'
@@ -27,8 +34,8 @@ const META = metaJson as unknown as Meta
 const STORAGE = {
   lang: 'wrsr:lang',
   currency: 'wrsr:currency',
-  buyMultiplier: 'wrsr:buyMultiplier',
-  scenario: 'wrsr:scenario',
+  city: 'wrsr:city',
+  legacyScenario: 'wrsr:scenario',
   overrides: 'wrsr:overrides',
 }
 
@@ -87,25 +94,51 @@ function applyOverrides(
 
 const TABS: { id: Tab; label: TranslationKey }[] = [
   { id: 'transform', label: 'nav.transform' },
+  { id: 'city', label: 'nav.scenarios' },
   { id: 'prices', label: 'nav.prices' },
-  { id: 'scenarios', label: 'nav.scenarios' },
   { id: 'settings', label: 'nav.settings' },
 ]
+
+/** Old shared/local scenarios only kept processing lines: convert those to city targets. */
+function cityProjectFromScenario(
+  scenario: Scenario,
+  lang: Lang,
+): CityProject {
+  const base = emptyCityProject(lang)
+  return {
+    ...base,
+    name: scenario.name || base.name,
+    targets: scenario.lines.flatMap((line) => {
+      if (line.kind !== 'transform' || !line.outputResourceId) return []
+      if (!Number.isFinite(line.amount) || line.amount <= 0) return []
+      return [
+        {
+          id: line.id,
+          productId: line.outputResourceId,
+          producerId: line.buildingId,
+          mode: line.mode,
+          amount: line.amount,
+        },
+      ]
+    }),
+  }
+}
 
 export default function App() {
   const [lang, setLang] = usePersistentState<Lang>(STORAGE.lang, 'en')
   const [currency, setCurrency] = usePersistentState<Currency>(STORAGE.currency, 'RUB')
-  const [buyMultiplier, setBuyMultiplier] = usePersistentState<number>(
-    STORAGE.buyMultiplier,
-    1.1,
-  )
   const [overrides, setOverrides] = usePersistentState<Overrides>(
     STORAGE.overrides,
     emptyOverrides(),
   )
-  const [scenario, setScenario] = usePersistentState<Scenario>(
-    STORAGE.scenario,
-    () => emptyScenario('en'),
+  const [cityProject, setCityProject] = usePersistentState<CityProject>(
+    STORAGE.city,
+    () => {
+      const legacy = readStorage<Scenario | null>(STORAGE.legacyScenario, null)
+      return isScenario(legacy)
+        ? cityProjectFromScenario(legacy, 'en')
+        : emptyCityProject('en')
+    },
   )
   const [tab, setTab] = useState<Tab>('transform')
   const [selectedResourceId, setSelectedResourceId] = useState<string | null>(null)
@@ -115,11 +148,11 @@ export default function App() {
     if (!hash.startsWith('#scenario=')) return
     const decoded = decodeScenario(hash.slice('#scenario='.length))
     if (decoded) {
-      setScenario(decoded)
+      setCityProject(cityProjectFromScenario(decoded, 'en'))
       window.history.replaceState(null, '', window.location.pathname + window.location.search)
-      setTab('scenarios')
+      setTab('city')
     }
-  }, [setScenario])
+  }, [setCityProject])
 
   const safeOverrides = useMemo<Overrides>(() => {
     if (!overrides || typeof overrides !== 'object') return emptyOverrides()
@@ -131,9 +164,9 @@ export default function App() {
 
   const safeLang: Lang = lang === 'fr' ? 'fr' : 'en'
   const safeCurrency: Currency = currency === 'USD' ? 'USD' : 'RUB'
-  const safeMultiplier =
-    Number.isFinite(buyMultiplier) && buyMultiplier > 0 ? buyMultiplier : 1.1
-  const safeScenario = isScenario(scenario) ? scenario : emptyScenario(safeLang)
+  const safeCityProject = isCityProject(cityProject)
+    ? cityProject
+    : emptyCityProject(safeLang)
 
   const { resources, buildings } = useMemo(
     () => applyOverrides(BASE_RESOURCES, BASE_BUILDINGS, safeOverrides),
@@ -152,10 +185,23 @@ export default function App() {
   const t = (key: TranslationKey, vars?: Record<string, string | number>) =>
     translate(safeLang, key, vars)
 
-  const addTransformLine = (line: TransformScenarioLine) => {
-    setScenario((previous) => {
-      const base = isScenario(previous) ? previous : emptyScenario(safeLang)
-      return { ...base, lines: [...base.lines, line] }
+  const applyPriceOverrides = (prices: Record<string, ResourceOverride>) => {
+    setOverrides((previous) => {
+      const base =
+        previous && typeof previous === 'object' ? previous : emptyOverrides()
+      return {
+        ...base,
+        resources: { ...(base.resources ?? {}), ...prices },
+      }
+    })
+  }
+
+  const addCityTarget = (target: CityTarget) => {
+    setCityProject((previous) => {
+      const base = isCityProject(previous)
+        ? previous
+        : emptyCityProject(safeLang)
+      return { ...base, targets: [...base.targets, target] }
     })
   }
 
@@ -225,10 +271,10 @@ export default function App() {
             resources={resources}
             buildings={buildings}
             lang={safeLang}
-            buyMultiplier={safeMultiplier}
             t={t}
             selectedResourceId={selectedResourceId}
             onSelectResource={setSelectedResourceId}
+            onImportPrices={applyPriceOverrides}
           />
         )}
 
@@ -240,23 +286,21 @@ export default function App() {
             buildingById={buildingById}
             lang={safeLang}
             currency={safeCurrency}
-            buyMultiplier={safeMultiplier}
             t={t}
-            onAddToScenario={addTransformLine}
+            onAddToCity={addCityTarget}
           />
         )}
 
-        {tab === 'scenarios' && (
-          <ScenarioPanel
-            scenario={safeScenario}
-            onChange={setScenario}
+        {tab === 'city' && (
+          <CityPanel
+            project={safeCityProject}
+            onChange={setCityProject}
             buildings={buildings}
             resources={resources}
             resourceById={resourceById}
             buildingById={buildingById}
             lang={safeLang}
             currency={safeCurrency}
-            buyMultiplier={safeMultiplier}
             t={t}
           />
         )}
@@ -267,8 +311,6 @@ export default function App() {
             setLang={setLang}
             currency={safeCurrency}
             setCurrency={setCurrency}
-            buyMultiplier={safeMultiplier}
-            setBuyMultiplier={setBuyMultiplier}
             resources={resources}
             buildings={buildings}
             resourceById={resourceById}
@@ -276,6 +318,7 @@ export default function App() {
             meta={META}
             overrides={safeOverrides}
             setOverrides={setOverrides}
+            onImportPrices={applyPriceOverrides}
             t={t}
           />
         )}

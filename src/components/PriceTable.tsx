@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Building, Lang, Resource } from '../engine/types'
+import type { Building, Lang, Resource, ResourceOverride } from '../engine/types'
 import {
   buyPrice,
   formatMoney,
@@ -10,6 +10,7 @@ import {
 } from '../engine/prices'
 import type { TranslationKey } from '../i18n'
 import { ResourceBadge } from './ResourceBadge'
+import { SaveImportPanel } from './SaveImportPanel'
 
 type SortKey = 'name' | 'category' | 'sellRub' | 'sellUsd' | 'buyRub' | 'buyUsd' | 'resale'
 
@@ -17,10 +18,10 @@ interface Props {
   resources: Resource[]
   buildings: Building[]
   lang: Lang
-  buyMultiplier: number
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
   selectedResourceId: string | null
   onSelectResource: (id: string | null) => void
+  onImportPrices: (overrides: Record<string, ResourceOverride>) => void
 }
 
 function compareNullable(a: number | null, b: number | null): number {
@@ -30,14 +31,22 @@ function compareNullable(a: number | null, b: number | null): number {
   return a - b
 }
 
+/** Buy-resell margin: (sell − buy) / buy, using explicit prices. */
+function resaleMargin(resource: Resource): number | null {
+  const sell = sellPrice(resource, 'RUB')
+  const buy = buyPrice(resource, 'RUB')
+  if (sell == null || buy == null || buy === 0) return null
+  return (sell - buy) / buy
+}
+
 export function PriceTable({
   resources,
   buildings,
   lang,
-  buyMultiplier,
   t,
   selectedResourceId,
   onSelectResource,
+  onImportPrices,
 }: Props) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
@@ -74,30 +83,26 @@ export function PriceTable({
           result = compareNullable(a.sellUsd, b.sellUsd)
           break
         case 'buyRub': {
-          const av = buyPrice(a, 'RUB', buyMultiplier)
-          const bv = buyPrice(b, 'RUB', buyMultiplier)
+          const av = buyPrice(a, 'RUB')
+          const bv = buyPrice(b, 'RUB')
           result = compareNullable(av, bv)
           break
         }
         case 'buyUsd': {
-          const av = buyPrice(a, 'USD', buyMultiplier)
-          const bv = buyPrice(b, 'USD', buyMultiplier)
+          const av = buyPrice(a, 'USD')
+          const bv = buyPrice(b, 'USD')
           result = compareNullable(av, bv)
           break
         }
         case 'resale': {
-          const av = sellPrice(a, 'RUB')
-          const bv = sellPrice(b, 'RUB')
-          const am = av == null ? null : 1 - buyMultiplier
-          const bm = bv == null ? null : 1 - buyMultiplier
-          result = compareNullable(am, bm)
+          result = compareNullable(resaleMargin(a), resaleMargin(b))
           break
         }
       }
       return sortDir === 'asc' ? result : -result
     })
     return sorted
-  }, [resources, search, category, sortKey, sortDir, lang, buyMultiplier])
+  }, [resources, search, category, sortKey, sortDir, lang])
 
   const selected = selectedResourceId
     ? resources.find((r) => r.id === selectedResourceId) ?? null
@@ -144,6 +149,8 @@ export function PriceTable({
         </div>
         <span className="pill">{t('prices.rows', { count: rows.length })}</span>
       </header>
+
+      <SaveImportPanel t={t} onApply={onImportPrices} />
 
       <div className="toolbar">
         <label className="field field--search">
@@ -220,8 +227,9 @@ export function PriceTable({
             {rows.map((resource) => {
               const sellRub = sellPrice(resource, 'RUB')
               const sellUsd = sellPrice(resource, 'USD')
-              const buyRub = buyPrice(resource, 'RUB', buyMultiplier)
-              const buyUsd = buyPrice(resource, 'USD', buyMultiplier)
+              const buyRub = buyPrice(resource, 'RUB')
+              const buyUsd = buyPrice(resource, 'USD')
+              const resale = resaleMargin(resource)
               const isSelected = selected?.id === resource.id
               const isNegative = (sellRub != null && sellRub < 0) || (sellUsd != null && sellUsd < 0)
               return (
@@ -259,8 +267,8 @@ export function PriceTable({
                     {formatNumber(sellUsd, lang)}
                   </td>
                   <td className="numeric">{formatNumber(buyUsd, lang)}</td>
-                  <td className="numeric">
-                    {sellRub == null ? '—' : formatPercent(1 - buyMultiplier, lang)}
+                  <td className={`numeric ${resale != null && resale < 0 ? 'negative' : ''}`}>
+                    {resale == null ? '—' : formatPercent(resale, lang)}
                   </td>
                 </tr>
               )
@@ -299,7 +307,7 @@ export function PriceTable({
             </div>
             <div className="stat-card">
               <span className="stat-label">{t('prices.table.buyRub')}</span>
-              <strong>{formatMoney(buyPrice(selected, 'RUB', buyMultiplier), 'RUB', lang)}</strong>
+              <strong>{formatMoney(buyPrice(selected, 'RUB'), 'RUB', lang)}</strong>
             </div>
             <div className="stat-card">
               <span className="stat-label">{t('prices.table.sellUsd')}</span>
@@ -307,7 +315,7 @@ export function PriceTable({
             </div>
             <div className="stat-card">
               <span className="stat-label">{t('prices.table.buyUsd')}</span>
-              <strong>{formatMoney(buyPrice(selected, 'USD', buyMultiplier), 'USD', lang)}</strong>
+              <strong>{formatMoney(buyPrice(selected, 'USD'), 'USD', lang)}</strong>
             </div>
           </div>
 

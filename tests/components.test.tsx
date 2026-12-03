@@ -7,6 +7,8 @@ import type { TranslationKey } from '../src/i18n'
 import { ProductRanking } from '../src/components/ProductRanking'
 import { ChainDiagram } from '../src/components/ChainDiagram'
 import { SettingsPanel } from '../src/components/SettingsPanel'
+import { CityPanel } from '../src/components/CityPanel'
+import { emptyCityProject } from '../src/engine/city'
 import buildingsJson from '../src/data/buildings.json'
 import resourcesJson from '../src/data/resources.json'
 import metaJson from '../src/data/meta.json'
@@ -26,8 +28,6 @@ it('renders ranking', () => {
       resourceById={resourceById}
       lang="fr"
       currency="RUB"
-      buyMultiplier={1.1}
-      priceMode="buy"
       t={t}
     />,
   )
@@ -50,7 +50,7 @@ it('renders chain diagrams', () => {
     ['asphalt', 'asphalt_plant'],
   ] as const) {
     const chain = computeChain(
-      { buildings, resourceById, currency: 'RUB', priceMode: 'buy', buyMultiplier: 1.1 },
+      { buildings, resourceById, currency: 'RUB' },
       product,
       producer,
     )
@@ -63,6 +63,37 @@ it('renders chain diagrams', () => {
   }
 })
 
+it('renders city plan', () => {
+  const project = emptyCityProject('fr')
+  project.targets.push({
+    id: 'target-1',
+    productId: 'food',
+    producerId: 'food_factory',
+    mode: 'output',
+    amount: 20,
+  })
+  const html = renderToStaticMarkup(
+    <CityPanel
+      project={project}
+      onChange={() => {}}
+      buildings={buildings}
+      resources={resources}
+      resourceById={resourceById}
+      buildingById={buildingById}
+      lang="fr"
+      currency="RUB"
+      t={t}
+    />,
+  )
+
+  expect(html).toContain('city.title')
+  expect(html).toContain('city.productionPlan')
+  expect(html).toContain('city.physicalNeeds')
+  expect(html).toContain('city.citizenNeeds')
+  expect(html).not.toContain('NaN')
+  expect(html).not.toContain('undefined')
+})
+
 it('intègre le panneau Données dans les paramètres', () => {
   const overrides: Overrides = emptyOverrides()
   const html = renderToStaticMarkup(
@@ -71,8 +102,6 @@ it('intègre le panneau Données dans les paramètres', () => {
       setLang={() => {}}
       currency="RUB"
       setCurrency={() => {}}
-      buyMultiplier={1.1}
-      setBuyMultiplier={() => {}}
       resources={resources}
       buildings={buildings}
       resourceById={resourceById}
@@ -80,6 +109,7 @@ it('intègre le panneau Données dans les paramètres', () => {
       meta={meta}
       overrides={overrides}
       setOverrides={() => {}}
+      onImportPrices={() => {}}
       t={t}
     />,
   )

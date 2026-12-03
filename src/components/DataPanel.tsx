@@ -11,15 +11,11 @@ import type {
   NullField,
 } from '../engine/types'
 import { emptyOverrides } from '../engine/types'
-import {
-  buyPrice,
-  formatDate,
-  formatNumber,
-  resourceName,
-} from '../engine/prices'
+import { formatDate, resourceName } from '../engine/prices'
 import type { TranslationKey } from '../i18n'
 import { NumberInput } from './NumberInput'
 import { ResourceBadge } from './ResourceBadge'
+import { SaveImportPanel } from './SaveImportPanel'
 
 interface Props {
   resources: Resource[]
@@ -28,9 +24,9 @@ interface Props {
   buildingById: Map<string, Building>
   meta: Meta
   lang: Lang
-  buyMultiplier: number
   overrides: Overrides
   setOverrides: Dispatch<SetStateAction<Overrides>>
+  onImportPrices: (overrides: Record<string, ResourceOverride>) => void
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 }
 
@@ -60,9 +56,9 @@ export function DataPanel({
   buildingById,
   meta,
   lang,
-  buyMultiplier,
   overrides,
   setOverrides,
+  onImportPrices,
   t,
 }: Props) {
   const [priceSearch, setPriceSearch] = useState('')
@@ -261,6 +257,8 @@ export function DataPanel({
         </p>
       </div>
 
+      <SaveImportPanel t={t} onApply={onImportPrices} />
+
       <div className="panel">
         <div className="panel-header">
           <div>
@@ -318,8 +316,12 @@ export function DataPanel({
                       ariaLabel={`${resourceName(resource, lang)} ${t('data.sellRub')}`}
                     />
                   </td>
-                  <td className="numeric">
-                    {formatNumber(buyPrice(resource, 'RUB', buyMultiplier), lang)}
+                  <td className="numeric numeric--input">
+                    <NumberInput
+                      value={resource.buyRub}
+                      onChange={(value) => updateResource(resource.id, { buyRub: value })}
+                      ariaLabel={`${resourceName(resource, lang)} ${t('data.buyRub')}`}
+                    />
                   </td>
                   <td className="numeric numeric--input">
                     <NumberInput
@@ -328,8 +330,12 @@ export function DataPanel({
                       ariaLabel={`${resourceName(resource, lang)} ${t('data.sellUsd')}`}
                     />
                   </td>
-                  <td className="numeric">
-                    {formatNumber(buyPrice(resource, 'USD', buyMultiplier), lang)}
+                  <td className="numeric numeric--input">
+                    <NumberInput
+                      value={resource.buyUsd}
+                      onChange={(value) => updateResource(resource.id, { buyUsd: value })}
+                      ariaLabel={`${resourceName(resource, lang)} ${t('data.buyUsd')}`}
+                    />
                   </td>
                 </tr>
               ))}
@@ -486,10 +492,6 @@ export function DataPanel({
           <div>
             <span className="muted small">{t('data.generatedAt')}</span>
             <strong>{formatDate(meta.generatedAt, lang)}</strong>
-          </div>
-          <div>
-            <span className="muted small">{t('settings.buyMultiplier')}</span>
-            <strong>{formatNumber(buyMultiplier, lang, 2)}</strong>
           </div>
         </div>
         <button type="button" className="button button--danger" onClick={resetAll}>

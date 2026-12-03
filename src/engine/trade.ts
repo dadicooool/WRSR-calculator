@@ -1,5 +1,5 @@
-import type { Building, Currency, PriceMode, Resource } from './types'
-import { priceFor, sellPrice } from './prices'
+import type { Building, Currency, Resource } from './types'
+import { buyPrice, sellPrice } from './prices'
 
 export type TransformMode = 'output' | 'buildings'
 
@@ -33,8 +33,6 @@ export interface TransformOptions {
   building: Building
   resourceById: Map<string, Resource>
   currency: Currency
-  priceMode: PriceMode
-  buyMultiplier: number
   mode: TransformMode
   amount: number
   outputResourceId?: string | null
@@ -65,8 +63,6 @@ export function computeTransform(options: TransformOptions): TransformResult {
     building,
     resourceById,
     currency,
-    priceMode,
-    buyMultiplier,
     mode,
     amount,
     outputResourceId,
@@ -105,9 +101,7 @@ export function computeTransform(options: TransformOptions): TransformResult {
           ? null
           : ratePerBuilding * buildingCount
       if (ratePerBuilding == null) addWarning('missingInputRate', resourceId)
-      const unitPrice = resource
-        ? priceFor(resource, currency, priceMode, buyMultiplier)
-        : null
+      const unitPrice = resource ? buyPrice(resource, currency) : null
       if (!resource || unitPrice == null) addWarning('missingInputPrice', resourceId)
       if (unitPrice != null && unitPrice < 0) addWarning('negativePrice', resourceId)
       const value = rate != null && unitPrice != null ? rate * unitPrice : null

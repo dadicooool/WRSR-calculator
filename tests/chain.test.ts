@@ -20,8 +20,6 @@ function makeContext(overrides: Partial<ChainContext> = {}): ChainContext {
     buildings: BUILDINGS,
     resourceById: RESOURCE_BY_ID,
     currency: 'RUB',
-    priceMode: 'buy',
-    buyMultiplier: 1.1,
     ...overrides,
   }
 }

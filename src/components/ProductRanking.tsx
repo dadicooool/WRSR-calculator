@@ -1,11 +1,5 @@
 import { useMemo, useState } from 'react'
-import type {
-  Building,
-  Currency,
-  Lang,
-  PriceMode,
-  Resource,
-} from '../engine/types'
+import type { Building, Currency, Lang, Resource } from '../engine/types'
 import {
   formatMoney,
   formatNumber,
@@ -21,6 +15,7 @@ import {
   type ProductRankingRow,
 } from '../engine/chain'
 import { START_BUILDINGS } from '../engine/startBuildings'
+import { createCityTargetId, type CityTarget } from '../engine/city'
 import type { TranslationKey } from '../i18n'
 import { ChainDiagram } from './ChainDiagram'
 import { ResourceBadge } from './ResourceBadge'
@@ -33,9 +28,8 @@ interface Props {
   resourceById: Map<string, Resource>
   lang: Lang
   currency: Currency
-  buyMultiplier: number
-  priceMode: PriceMode
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
+  onAddToCity?: (target: CityTarget) => void
 }
 
 interface SelectedProduct {
@@ -64,9 +58,8 @@ export function ProductRanking({
   resourceById,
   lang,
   currency,
-  buyMultiplier,
-  priceMode,
   t,
+  onAddToCity,
 }: Props) {
   const [search, setSearch] = useState('')
   const [sortKey, setSortKey] = useState<SortKey>('month')
@@ -75,8 +68,8 @@ export function ProductRanking({
   const [selected, setSelected] = useState<SelectedProduct[]>([])
 
   const context = useMemo<ChainContext>(
-    () => ({ buildings, resourceById, currency, priceMode, buyMultiplier }),
-    [buildings, resourceById, currency, priceMode, buyMultiplier],
+    () => ({ buildings, resourceById, currency }),
+    [buildings, resourceById, currency],
   )
 
   const allowedBuildings = startOnly ? START_BUILDINGS : undefined
@@ -442,6 +435,23 @@ export function ProductRanking({
                             ))}
                           </select>
                         </label>
+                      )}
+                      {onAddToCity && (
+                        <button
+                          type="button"
+                          className="button"
+                          onClick={() =>
+                            onAddToCity({
+                              id: createCityTargetId(),
+                              productId: card.productId,
+                              producerId: card.activeProducerId,
+                              mode: 'buildings',
+                              amount: 1,
+                            })
+                          }
+                        >
+                          {t('transform.rankingAddToCity')}
+                        </button>
                       )}
                       <button
                         type="button"

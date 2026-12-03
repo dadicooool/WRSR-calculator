@@ -1,5 +1,5 @@
-import type { Building, Currency, PriceMode, Resource } from './types'
-import { priceFor, sellPrice } from './prices'
+import type { Building, Currency, Resource } from './types'
+import { buyPrice, sellPrice } from './prices'
 
 const EPSILON = 1e-9
 const MAX_ITERATIONS = 60
@@ -24,8 +24,6 @@ export interface ChainContext {
   buildings: Building[]
   resourceById: Map<string, Resource>
   currency: Currency
-  priceMode: PriceMode
-  buyMultiplier: number
 }
 
 export interface ChainOptions {
@@ -112,7 +110,7 @@ export interface ProductRankingRow {
   incomplete: boolean
 }
 
-function buildProducerMap(buildings: Building[]): Map<string, Building[]> {
+export function buildProducerMap(buildings: Building[]): Map<string, Building[]> {
   const producers = new Map<string, Building[]>()
   for (const building of buildings) {
     for (const resourceId of Object.keys(building.outputs)) {
@@ -124,7 +122,7 @@ function buildProducerMap(buildings: Building[]): Map<string, Building[]> {
   return producers
 }
 
-function computeRawResources(
+export function computeRawResources(
   contextualResources: Map<string, Resource>,
   producers: Map<string, Building[]>,
 ): Set<string> {
@@ -146,12 +144,12 @@ export function rawResourceIds(
   return computeRawResources(context.resourceById, producers)
 }
 
-interface CostModel {
+export interface CostModel {
   raw: Set<string>
   chooseProducer: (resourceId: string) => Building | null
 }
 
-function createCostModel(
+export function createCostModel(
   context: ChainContext,
   producers: Map<string, Building[]>,
 ): CostModel {
@@ -162,7 +160,7 @@ function createCostModel(
   const importUnitCost = (resourceId: string): number | null => {
     const resource = context.resourceById.get(resourceId)
     if (!resource) return null
-    return priceFor(resource, context.currency, context.priceMode, context.buyMultiplier)
+    return buyPrice(resource, context.currency)
   }
 
   function unitCost(resourceId: string): number | null {
@@ -442,9 +440,7 @@ export function computeChain(
     if (importIds.has(resourceId)) {
       role = 'import'
       amount = consumed
-      unitPrice = resource
-        ? priceFor(resource, context.currency, context.priceMode, context.buyMultiplier)
-        : null
+      unitPrice = resource ? buyPrice(resource, context.currency) : null
       if (unitPrice == null) {
         addWarning('missingPrice', resourceId)
       } else {

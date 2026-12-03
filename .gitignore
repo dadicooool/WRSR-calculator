@@ -7,3 +7,5 @@ dist-ssr
 .vite
 coverage
 *.log
+# Local game saves used to test the price import; never commit them.
+data/source/save/

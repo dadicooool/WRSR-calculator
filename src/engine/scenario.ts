@@ -1,9 +1,4 @@
-import type {
-  Building,
-  Currency,
-  PriceMode,
-  Resource,
-} from './types'
+import type { Building, Currency, Resource } from './types'
 import { buyPrice, sellPrice } from './prices'
 import {
   computeTransform,
@@ -19,7 +14,6 @@ export interface TransformScenarioLine {
   outputResourceId: string | null
   amount: number
   currency: Currency
-  priceMode: PriceMode
 }
 
 export interface TradeScenarioLine {
@@ -88,7 +82,6 @@ export function computeScenarioLine(
   line: ScenarioLine,
   resourceById: Map<string, Resource>,
   buildingById: Map<string, Building>,
-  buyMultiplier: number,
 ): LineResult {
   if (line.kind === 'transform') {
     const building = buildingById.get(line.buildingId)
@@ -109,8 +102,6 @@ export function computeScenarioLine(
       building,
       resourceById,
       currency: line.currency,
-      priceMode: line.priceMode,
-      buyMultiplier,
       mode: line.mode,
       amount: line.amount,
       outputResourceId: line.outputResourceId,
@@ -146,7 +137,7 @@ export function computeScenarioLine(
   }
 
   if (line.kind === 'import') {
-    const unit = buyPrice(resource, line.currency, buyMultiplier)
+    const unit = buyPrice(resource, line.currency)
     const cost = unit == null ? 0 : unit * line.amount
     return {
       line,

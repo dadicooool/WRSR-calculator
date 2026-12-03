@@ -6,18 +6,16 @@ import type {
   Meta,
   Overrides,
   Resource,
+  ResourceOverride,
 } from '../engine/types'
 import type { TranslationKey } from '../i18n'
 import { DataPanel } from './DataPanel'
-import { NumberInput } from './NumberInput'
 
 interface Props {
   lang: Lang
   setLang: (lang: Lang) => void
   currency: Currency
   setCurrency: (currency: Currency) => void
-  buyMultiplier: number
-  setBuyMultiplier: (value: number) => void
   resources: Resource[]
   buildings: Building[]
   resourceById: Map<string, Resource>
@@ -25,6 +23,7 @@ interface Props {
   meta: Meta
   overrides: Overrides
   setOverrides: Dispatch<SetStateAction<Overrides>>
+  onImportPrices: (overrides: Record<string, ResourceOverride>) => void
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 }
 
@@ -33,8 +32,6 @@ export function SettingsPanel({
   setLang,
   currency,
   setCurrency,
-  buyMultiplier,
-  setBuyMultiplier,
   resources,
   buildings,
   resourceById,
@@ -42,6 +39,7 @@ export function SettingsPanel({
   meta,
   overrides,
   setOverrides,
+  onImportPrices,
   t,
 }: Props) {
   return (
@@ -75,24 +73,13 @@ export function SettingsPanel({
             </select>
           </label>
 
-          <label className="field">
-            <span>{t('settings.buyMultiplier')}</span>
-            <NumberInput
-              value={buyMultiplier}
-              step="0.01"
-              min="0.01"
-              onChange={(value) => setBuyMultiplier(value ?? 1.1)}
-            />
-          </label>
         </div>
-        <p className="muted small">{t('settings.buyMultiplierHint')}</p>
         <div className="button-row">
           <button
             type="button"
             className="button"
             onClick={() => {
               setCurrency('RUB')
-              setBuyMultiplier(1.1)
             }}
           >
             {t('settings.reset')}
@@ -107,9 +94,9 @@ export function SettingsPanel({
         buildingById={buildingById}
         meta={meta}
         lang={lang}
-        buyMultiplier={buyMultiplier}
         overrides={overrides}
         setOverrides={setOverrides}
+        onImportPrices={onImportPrices}
         t={t}
       />
 

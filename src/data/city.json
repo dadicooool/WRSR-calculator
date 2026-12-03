@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "confidence": "estimate",
+    "updatedAt": "2026-12-03",
+    "note": "Manual planning estimates, not extracted from the game. Every value can be adjusted in this file; the interface marks these results as estimates.",
+    "noteFr": "Estimations manuelles de planification, non extraites du jeu. Toutes les valeurs peuvent être ajustées dans ce fichier ; l’interface signale ces résultats comme des estimations."
+  },
+  "assumptions": {
+    "employmentRate": 0.5,
+    "sewageRatio": 0.8,
+    "citizenNeeds": {
+      "food": 0.0005,
+      "meat": 0.0002,
+      "clothes": 0.00002,
+      "alcohol": 0.00005,
+      "electronics": 0.000002,
+      "water": 0.3,
+      "power": 0.01,
+      "heat": 0.01,
+      "waste": 0.0015
+    }
+  },
+  "housing": {
+    "id": "housing_block",
+    "nameFr": "Barre d’immeubles (estimation)",
+    "nameEn": "Housing block (estimate)",
+    "capacity": 120,
+    "workers": 0,
+    "power": 0,
+    "water": 0,
+    "note": "Capacité de logement estimée. Les consommations sont comptées par habitant.",
+    "noteEn": "Estimated housing capacity. Consumption is counted per citizen."
+  },
+  "utilities": [
+    {
+      "id": "power_plant",
+      "kind": "power",
+      "nameFr": "Centrale électrique (estimation)",
+      "nameEn": "Power plant (estimate)",
+      "capacity": 1200,
+      "unit": "MWh/jour",
+      "workers": 120,
+      "power": 0,
+      "water": 12,
+      "note": "Capacité et effectif estimés pour une centrale de taille moyenne.",
+      "noteEn": "Estimated capacity and staffing for a medium-sized plant."
+    },
+    {
+      "id": "water_pump",
+      "kind": "water",
+      "nameFr": "Station de pompage (estimation)",
+      "nameEn": "Water pumping station (estimate)",
+      "capacity": 1500,
+      "unit": "m³/jour",
+      "workers": 30,
+      "power": 25,
+      "water": 0,
+      "note": "Produit l’eau potable distribuée à la ville.",
+      "noteEn": "Produces the drinking water distributed to the city."
+    },
+    {
+      "id": "heating_plant",
+      "kind": "heat",
+      "nameFr": "Chaufferie (estimation)",
+      "nameEn": "Heating plant (estimate)",
+      "capacity": 600,
+      "unit": "MWh/jour",
+      "workers": 35,
+      "power": 6,
+      "water": 4,
+      "note": "Réseau de chaleur agrégé, sans distinction des bâtiments.",
+      "noteEn": "Aggregated heat network, without per-building detail."
+    },
+    {
+      "id": "sewage_plant",
+      "kind": "sewage",
+      "nameFr": "Station d’épuration (estimation)",
+      "nameEn": "Sewage treatment plant (estimate)",
+      "capacity": 1500,
+      "unit": "m³/jour",
+      "workers": 25,
+      "power": 18,
+      "water": 0,
+      "note": "Traite les eaux usées de la ville et des productions.",
+      "noteEn": "Treats city and production wastewater."
+    },
+    {
+      "id": "waste_plant",
+      "kind": "waste",
+      "nameFr": "Centre de traitement des déchets (estimation)",
+      "nameEn": "Waste treatment centre (estimate)",
+      "capacity": 25,
+      "unit": "t/jour",
+      "workers": 30,
+      "power": 8,
+      "water": 1,
+      "note": "Capacité de traitement des déchets ménagers.",
+      "noteEn": "Municipal waste treatment capacity."
+    }
+  ],
+  "services": [
+    {
+      "id": "school",
+      "nameFr": "École (estimation)",
+      "nameEn": "School (estimate)",
+      "citizensPerBuilding": 750,
+      "workers": 45,
+      "power": 3,
+      "water": 10,
+      "note": "Environ 120 places pour une ville de 750 habitants.",
+      "noteEn": "About 120 places for a city of 750 citizens."
+    },
+    {
+      "id": "kindergarten",
+      "nameFr": "Maternelle (estimation)",
+      "nameEn": "Kindergarten (estimate)",
+      "citizensPerBuilding": 1200,
+      "workers": 25,
+      "power": 2,
+      "water": 6,
+      "note": "Environ 100 places pour une ville de 1 200 habitants.",
+      "noteEn": "About 100 places for a city of 1,200 citizens."
+    },
+    {
+      "id": "hospital",
+      "nameFr": "Hôpital (estimation)",
+      "nameEn": "Hospital (estimate)",
+      "citizensPerBuilding": 5000,
+      "workers": 120,
+      "power": 20,
+      "water": 60,
+      "note": "Environ 100 lits pour une ville de 5 000 habitants.",
+      "noteEn": "About 100 beds for a city of 5,000 citizens."
+    },
+    {
+      "id": "shop",
+      "nameFr": "Commerce (estimation)",
+      "nameEn": "Shop (estimate)",
+      "citizensPerBuilding": 400,
+      "workers": 15,
+      "power": 2,
+      "water": 3,
+      "note": "Distribution de la nourriture, de la viande et des vêtements.",
+      "noteEn": "Distributes food, meat and clothes."
+    },
+    {
+      "id": "culture",
+      "nameFr": "Maison de la culture (estimation)",
+      "nameEn": "Culture house (estimate)",
+      "citizensPerBuilding": 1500,
+      "workers": 20,
+      "power": 3,
+      "water": 5,
+      "note": "Service de loisir et de culture.",
+      "noteEn": "Leisure and culture service."
+    },
+    {
+      "id": "sport",
+      "nameFr": "Complexe sportif (estimation)",
+      "nameEn": "Sports centre (estimate)",
+      "citizensPerBuilding": 1200,
+      "workers": 18,
+      "power": 3,
+      "water": 12,
+      "note": "Service sportif, avec consommation d’eau pour les bassins.",
+      "noteEn": "Sports service, with water use for pools."
+    },
+    {
+      "id": "police",
+      "nameFr": "Poste de police (estimation)",
+      "nameEn": "Police station (estimate)",
+      "citizensPerBuilding": 2500,
+      "workers": 30,
+      "power": 2,
+      "water": 3,
+      "note": "Sécurité de la ville.",
+      "noteEn": "City security."
+    },
+    {
+      "id": "fire",
+      "nameFr": "Caserne de pompiers (estimation)",
+      "nameEn": "Fire station (estimate)",
+      "citizensPerBuilding": 2500,
+      "workers": 25,
+      "power": 2,
+      "water": 4,
+      "note": "Protection incendie de la ville.",
+      "noteEn": "City fire protection."
+    }
+  ]
+}

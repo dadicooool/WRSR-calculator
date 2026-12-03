@@ -1,11 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type {
-  Building,
-  Currency,
-  Lang,
-  PriceMode,
-  Resource,
-} from '../engine/types'
+import type { Building, Currency, Lang, Resource } from '../engine/types'
 import {
   formatMoney,
   formatNumber,
@@ -14,7 +8,7 @@ import {
   resourceName,
 } from '../engine/prices'
 import { computeTransform, type TransformResult, type TransformWarning } from '../engine/trade'
-import type { TransformScenarioLine } from '../engine/scenario'
+import { createCityTargetId, type CityTarget } from '../engine/city'
 import type { TranslationKey } from '../i18n'
 import { ProductRanking } from './ProductRanking'
 import { ResourceBadge } from './ResourceBadge'
@@ -35,9 +29,8 @@ interface Props {
   buildingById: Map<string, Building>
   lang: Lang
   currency: Currency
-  buyMultiplier: number
   t: (key: TranslationKey, vars?: Record<string, string | number>) => string
-  onAddToScenario: (line: TransformScenarioLine) => void
+  onAddToCity: (target: CityTarget) => void
 }
 
 function buildingName(building: Building, lang: Lang): string {
@@ -64,15 +57,13 @@ export function TransformCalculator({
   buildingById,
   lang,
   currency,
-  buyMultiplier,
   t,
-  onAddToScenario,
+  onAddToCity,
 }: Props) {
   const [buildingId, setBuildingId] = useState('food_factory')
   const [mode, setMode] = useState<'output' | 'buildings'>('buildings')
   const [amount, setAmount] = useState('1')
   const [outputResourceId, setOutputResourceId] = useState<string | null>('food')
-  const [priceMode, setPriceMode] = useState<PriceMode>('buy')
   const [justAdded, setJustAdded] = useState(false)
 
   const building = buildingById.get(buildingId)
@@ -114,13 +105,11 @@ export function TransformCalculator({
       building,
       resourceById,
       currency,
-      priceMode,
-      buyMultiplier,
       mode,
       amount: Number.isFinite(amountNumber) ? amountNumber : 0,
       outputResourceId,
     })
-  }, [building, resourceById, currency, priceMode, buyMultiplier, mode, amountNumber, outputResourceId])
+  }, [building, resourceById, currency, mode, amountNumber, outputResourceId])
 
   useEffect(() => {
     if (!justAdded) return
@@ -130,22 +119,20 @@ export function TransformCalculator({
 
   const canAdd =
     !!result &&
+    !!outputResourceId &&
     result.buildingCount != null &&
     result.buildingCount > 0 &&
     Number.isFinite(amountNumber) &&
     amountNumber > 0
 
-  const addToScenario = () => {
-    if (!building || !canAdd) return
-    onAddToScenario({
-      id: crypto.randomUUID(),
-      kind: 'transform',
-      buildingId: building.id,
+  const addToCity = () => {
+    if (!building || !outputResourceId || !canAdd) return
+    onAddToCity({
+      id: createCityTargetId(),
+      productId: outputResourceId,
+      producerId: building.id,
       mode,
-      outputResourceId,
       amount: amountNumber,
-      currency,
-      priceMode,
     })
     setJustAdded(true)
   }
@@ -165,9 +152,8 @@ export function TransformCalculator({
         resourceById={resourceById}
         lang={lang}
         currency={currency}
-        buyMultiplier={buyMultiplier}
-        priceMode={priceMode}
         t={t}
+        onAddToCity={onAddToCity}
       />
 
       <div className="panel form-panel">
@@ -247,18 +233,7 @@ export function TransformCalculator({
             </select>
           </label>
 
-          <label className="field">
-            <span>{t('transform.valuation')}</span>
-            <select
-              value={priceMode}
-              onChange={(event) => setPriceMode(event.target.value as PriceMode)}
-            >
-              <option value="buy">{t('transform.valuationBuy')}</option>
-              <option value="sell">{t('transform.valuationSell')}</option>
-            </select>
-          </label>
         </div>
-        <p className="muted small">{t('transform.valuationHint')}</p>
       </div>
 
       {!result && <p className="empty-state">{t('transform.noResult')}</p>}
@@ -411,10 +386,10 @@ export function TransformCalculator({
           </div>
 
           <div className="action-row">
-            <button type="button" className="button button--primary" onClick={addToScenario} disabled={!canAdd}>
-              {t('transform.addToScenario')}
+            <button type="button" className="button button--primary" onClick={addToCity} disabled={!canAdd}>
+              {t('transform.addToCity')}
             </button>
-            {justAdded && <span className="success-text">{t('transform.added')}</span>}
+            {justAdded && <span className="success-text">{t('transform.addedToCity')}</span>}
           </div>
         </>
       )}

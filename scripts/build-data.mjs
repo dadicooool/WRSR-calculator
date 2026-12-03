@@ -257,7 +257,6 @@ const meta = {
   generatedAt: new Date().toISOString(),
   game: 'Workers & Resources: Soviet Republic',
   dataVersion: '2026-12-02',
-  buyMultiplier: BUY_MULTIPLIER,
   resourceCount: resources.length,
   buildingCount: buildings.length,
   validation: {
